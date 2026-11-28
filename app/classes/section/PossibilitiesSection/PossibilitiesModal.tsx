@@ -16,7 +16,6 @@ export const PossibilitiesModal = ({ images, changeTime }: PossibilitiesModalPro
 			<button
 				className='capitalize group/button text-[16px] p-1.5 border cursor-pointer border-hover w-fit rounded transition-colors bg-transparent duration-300 hover:bg-hover hover:text-white active:bg-hover active:text-white focus:bg-hover focus:text-white target:bg-hover target:text-white focus-visible:bg-hover focus-visible:text-white"'
 				type="button"
-				aria-label="open possibilities classroom modal"
 				onClick={handleModalStatus}
 			>
 				Studio-képek
