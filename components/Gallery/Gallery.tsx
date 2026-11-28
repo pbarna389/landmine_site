@@ -2,21 +2,15 @@
 
 // TODO: update the visual representation
 
-import type { StaticImageData } from 'next/image'
 import Image from 'next/image'
 
 import { useEffect, useRef, useState } from 'react'
 
 import { GalleryButton, GalleryImageSelector } from './components'
 import { useBreakpointChecker } from '@/hooks/useBreakpointChecker'
+import type { GalleryRelatedProps } from '@/types'
 
-type GalleryProps = {
-	images: {
-		alt: string
-		src: StaticImageData
-	}[]
-	changeTime?: number
-}
+type GalleryProps = GalleryRelatedProps
 
 export const Gallery = ({ images, changeTime = 500 }: GalleryProps) => {
 	const [selectedIdx, setSelectedIdx] = useState<number>(0)
@@ -25,7 +19,7 @@ export const Gallery = ({ images, changeTime = 500 }: GalleryProps) => {
 
 	const timeoutRef = useRef<NodeJS.Timeout | null>(null)
 
-	const isMobile = useBreakpointChecker(820)
+	const isMobile = useBreakpointChecker(641)
 
 	useEffect(() => {
 		return () => {
@@ -61,20 +55,25 @@ export const Gallery = ({ images, changeTime = 500 }: GalleryProps) => {
 	}
 
 	return (
-		<div className="w-full relative flex flex-col gap-20 items-center justify-center p-5">
-			<GalleryButton setSelectedIdx={handleIdxUpdate} type="forward" />
-			<GalleryButton setSelectedIdx={handleIdxUpdate} type="backward" />
-			<div
-				className={`relative w-[50vw] h-[50vh] transition ${isTransitioning ? 'opacity-0' : 'opacity-100'}`}
-				style={{ transitionDuration: `${changeTime}ms` }}
-			>
-				<Image
-					className="select-none"
-					src={images[selectedIdx].src.src}
-					alt={images[selectedIdx].alt}
-					fill
-				/>
+		<div className="w-full flex flex-col gap-7.5 items-center justify-center p-5">
+			<div className={`relative w-[85%] h-75 sm:w-[50vw] sm:h-[50vh]`}>
+				<GalleryButton setSelectedIdx={handleIdxUpdate} type="forward" />
+				<GalleryButton setSelectedIdx={handleIdxUpdate} type="backward" />
+				<div
+					className={`relative w-full h-full transition ${isTransitioning ? 'opacity-0' : 'opacity-100'}`}
+					style={{ transitionDuration: `${changeTime}ms` }}
+				>
+					<Image
+						className="select-none object-contain"
+						src={images[selectedIdx].src.src}
+						alt={images[selectedIdx].alt}
+						fill
+					/>
+				</div>
 			</div>
+			<p className="font-semibold text-white select-none">
+				{nextIdx + 1} / {images.length}
+			</p>
 			{!isMobile && (
 				<GalleryImageSelector
 					images={images}

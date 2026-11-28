@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect } from 'react'
+import { useEffect } from 'react'
 
 import { Modal } from '@/components'
 import { useModal } from '@/hooks/useModal'
@@ -10,6 +10,7 @@ export const DiaryModal = ({ children }: React.PropsWithChildren) => {
 		ref,
 		setIsOpen,
 		onCloseComplete,
+		handleOutsideClick,
 		handleModalStatus: modalClose
 	} = useModal({ shouldTravelBack: true })
 
@@ -32,32 +33,12 @@ export const DiaryModal = ({ children }: React.PropsWithChildren) => {
 		}
 	}, [ref, setIsOpen])
 
-	const pointerEvent = useCallback(
-		(e: React.PointerEvent<HTMLDialogElement>) => {
-			const { clientX, clientY } = e
-
-			const dialog = e.currentTarget
-			const rect = dialog.getBoundingClientRect()
-
-			const clickedBackdrop =
-				clientX < rect.left ||
-				clientX > rect.right ||
-				clientY < rect.top ||
-				clientY > rect.bottom
-
-			if (clickedBackdrop) {
-				modalClose()
-			}
-		},
-		[modalClose]
-	)
-
 	return (
 		<>
 			<Modal
 				ref={ref}
 				modalClass="music"
-				onPointerDown={pointerEvent}
+				onPointerDown={handleOutsideClick}
 				onCloseComplete={onCloseComplete}
 			>
 				<button

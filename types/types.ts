@@ -1,3 +1,5 @@
+import type { StaticImageData } from 'next/image'
+
 export type IconNames =
 	| 'facebook'
 	| 'youtube'
@@ -118,3 +120,11 @@ export type PaginationState =
 
 export type ActionStateType =
 	{ status: 'idle' } | { status: 'success' } | { message: string; status: 'error' }
+
+export type GalleryRelatedProps = {
+	images: {
+		alt: string
+		src: StaticImageData
+	}[]
+	changeTime?: number
+}
