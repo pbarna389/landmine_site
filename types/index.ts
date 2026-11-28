@@ -2,6 +2,7 @@ export type {
 	ActionStateType,
 	BulletListType,
 	DocType,
+	GalleryRelatedProps,
 	HardBreakType,
 	HeightValuesType,
 	HeroCarouselPositionVariants,

@@ -1,6 +1,6 @@
 import { usePathname, useRouter } from 'next/navigation'
 
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { NAVIGATION_NAVBAR_ID_REFERENCE } from '@/constants/constants'
 
@@ -11,7 +11,7 @@ import { useDisableScrolling } from './useDisableScrolling'
 
 const timeoutTime = 400
 
-export function useModal({ shouldTravelBack = false }: { shouldTravelBack?: boolean }) {
+export function useModal({ shouldTravelBack = false }: { shouldTravelBack: boolean }) {
 	const router = useRouter()
 	const pathName = usePathname()
 
@@ -54,7 +54,7 @@ export function useModal({ shouldTravelBack = false }: { shouldTravelBack?: bool
 		}
 	}
 
-	const handleModalStatus = () => {
+	const handleModalStatus = useCallback(() => {
 		if (!ref.current) return
 
 		if (!isOpen) {
@@ -63,13 +63,34 @@ export function useModal({ shouldTravelBack = false }: { shouldTravelBack?: bool
 		} else {
 			ref.current.close()
 		}
-	}
+	}, [isOpen])
+
+	const handleOutsideClick = useCallback(
+		(e: React.PointerEvent<HTMLDialogElement>) => {
+			const { clientX, clientY } = e
+
+			const dialog = e.currentTarget
+			const rect = dialog.getBoundingClientRect()
+
+			const clickedBackdrop =
+				clientX < rect.left ||
+				clientX > rect.right ||
+				clientY < rect.top ||
+				clientY > rect.bottom
+
+			if (clickedBackdrop) {
+				handleModalStatus()
+			}
+		},
+		[handleModalStatus]
+	)
 
 	return {
 		ref,
 		isOpen,
 		isMobile,
 		handleModalStatus,
+		handleOutsideClick,
 		onCloseComplete,
 		setIsOpen,
 		modalRouter: router

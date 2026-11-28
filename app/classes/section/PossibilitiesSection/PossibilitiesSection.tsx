@@ -38,8 +38,12 @@ export const PossibilitiesSection = ({ data }: PossibilitiesSectionProps) => {
 					<Pentagon width="w-[calc(100vw*0.1)]" height="h-14" />
 					<Triangle width="w-[90%]" height="h-7 lg:h-12.75" background="bg-penta-main" />
 					<Triangle position="bottom" width="w-[90%]" height="h-7 lg:h-12.75" />
-					{info.map((box, idx) => (
-						<PossibilitiesDetail key={`info-box-${box.title}`} content={box} idx={idx} />
+					{info.map((content, idx) => (
+						<PossibilitiesDetail
+							key={`info-box-${content.title}`}
+							content={content}
+							idx={idx}
+						/>
 					))}
 				</article>
 			</Section.Body>

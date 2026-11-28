@@ -2,6 +2,9 @@ import type { StaticImageData } from 'next/image'
 
 import type { DocType } from '@/types'
 
+import GalleryImage1 from '../Assets/01sz.webp'
+import GalleryImage2 from '../Assets/02sz.webp'
+import GalleryImage3 from '../Assets/03sz.jpg'
 import Image6 from '../Assets/classroom2.webp'
 import Image3 from '../Assets/fendi.webp'
 import Image5 from '../Assets/gyaki.webp'
@@ -9,15 +12,31 @@ import Image4 from '../Assets/gyaki2.webp'
 import Image1 from '../Assets/kp1_t.png'
 import Image2 from '../Assets/kp2_t.png'
 
+export const POSSIBILITIES_GALLERY_CONTENT = {
+	title: {
+		text: 'klásszrúm :)'
+	},
+	content: {
+		textContent: {
+			text:
+				'Otthoni műhelykémben minden felszerelés biztosított mind a gitárórákhoz, mind a különböző kiegészítő zenei munkákhoz, felvételekhez, keverésekhez. \nNeked már csak a saját gitárodat kell hoznod és mehet a zúzás.. :)'
+		},
+		images: [
+			{ src: GalleryImage1, alt: 'szoba1' },
+			{ src: GalleryImage2, alt: 'szoba2' },
+			{ src: GalleryImage3, alt: 'szoba3' }
+		]
+	},
+	carouselTimeouts: {
+		changeTimeout: 500
+	}
+}
+
 type POSSIBILITIES_INFO_TYPE = {
 	image: {
 		alt: string
 		caption: string
 		src: StaticImageData
-	}
-	link: {
-		href: string | null
-		text: string
 	}
 	subTitle: {
 		emoticon: string
@@ -25,6 +44,11 @@ type POSSIBILITIES_INFO_TYPE = {
 	}
 	text: DocType
 	title: string | null
+	gallery?: typeof POSSIBILITIES_GALLERY_CONTENT
+	link?: {
+		href: string | null
+		text: string
+	}
 }
 
 export const POSSIBILITIES_INFO: POSSIBILITIES_INFO_TYPE[] = [
@@ -318,10 +342,7 @@ export const POSSIBILITIES_INFO: POSSIBILITIES_INFO_TYPE[] = [
 				}
 			]
 		},
-		link: {
-			text: 'studio-képek',
-			href: '/about/classroom'
-		}
+		gallery: POSSIBILITIES_GALLERY_CONTENT
 	}
 ]
 
