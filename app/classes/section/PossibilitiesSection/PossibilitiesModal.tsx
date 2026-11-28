@@ -33,7 +33,7 @@ export const PossibilitiesModal = ({ images, changeTime }: PossibilitiesModalPro
 					type="button"
 					onClick={handleModalStatus}
 				/>
-				<div className="h-full min-h-0 overflow-y-auto">
+				<div className="h-full flex min-h-0 overflow-y-auto">
 					<Gallery images={images} changeTime={changeTime} />
 				</div>
 			</Modal>

@@ -2,7 +2,7 @@
 
 import type { RefObject } from 'react'
 
-// TODO: blogPost Modal Mobile view
+// TODO: the mobile views
 
 type ModalClassNames = 'default' | 'music' | 'blogPost' | 'classroom'
 

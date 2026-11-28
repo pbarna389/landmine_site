@@ -19,7 +19,7 @@ export const Gallery = ({ images, changeTime = 500 }: GalleryProps) => {
 
 	const timeoutRef = useRef<NodeJS.Timeout | null>(null)
 
-	const isMobile = useBreakpointChecker(820)
+	const isMobile = useBreakpointChecker(641)
 
 	useEffect(() => {
 		return () => {
@@ -56,7 +56,7 @@ export const Gallery = ({ images, changeTime = 500 }: GalleryProps) => {
 
 	return (
 		<div className="w-full flex flex-col gap-7.5 items-center justify-center p-5">
-			<div className={`relative w-[50vw] h-[50vh]`}>
+			<div className={`relative w-[85%] h-75 sm:w-[50vw] sm:h-[50vh]`}>
 				<GalleryButton setSelectedIdx={handleIdxUpdate} type="forward" />
 				<GalleryButton setSelectedIdx={handleIdxUpdate} type="backward" />
 				<div
