@@ -21,7 +21,7 @@ export const GalleryImageSelector = ({
 					aria-label={`Galéria kép kiválasztása: ${image.alt}`}
 					aria-pressed={selectedIdx === idx}
 					type="button"
-					className={`w-30 h-20 relative transitions-['brightness'] cursor-pointer duration-200 hover:scale-110`}
+					className={`w-30 h-20 relative transition cursor-pointer duration-200 hover:scale-110`}
 					key={`gallery-image-selector-image-${image.alt}`}
 					onClick={() => selectExactIdx(idx)}
 				>

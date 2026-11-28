@@ -60,7 +60,7 @@ export const Gallery = ({ images, changeTime = 500 }: GalleryProps) => {
 				<GalleryButton setSelectedIdx={handleIdxUpdate} type="forward" />
 				<GalleryButton setSelectedIdx={handleIdxUpdate} type="backward" />
 				<div
-					className={`transition ${isTransitioning ? 'opacity-0' : 'opacity-100'}`}
+					className={`relative w-full h-full transition ${isTransitioning ? 'opacity-0' : 'opacity-100'}`}
 					style={{ transitionDuration: `${changeTime}ms` }}
 				>
 					<Image
