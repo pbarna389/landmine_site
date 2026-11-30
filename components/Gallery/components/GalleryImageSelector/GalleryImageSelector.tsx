@@ -74,7 +74,7 @@ export const GalleryImageSelector = ({
 	return (
 		<div
 			ref={containerRef}
-			className="flex flex-row flex-nowrap gap-10 items-center h-35 overflow-x-auto overflow-y-hidden w-full min-w-0 select-none scrollbar-none snap-x snap-mandatory"
+			className="flex flex-row flex-nowrap gap-15 sm:gap-10 items-center h-full sm:h-35 overflow-x-auto overflow-y-hidden w-full min-w-0 select-none scrollbar-none snap-x snap-mandatory"
 			onScrollEnd={handleScrollEnd}
 		>
 			{images.map((image, idx) => (
@@ -83,7 +83,7 @@ export const GalleryImageSelector = ({
 					aria-label={`Galéria kép kiválasztása: ${image.alt}`}
 					aria-pressed={selectedIdx === idx}
 					type="button"
-					className={`w-30 h-20 relative shrink-0 snap-center transition cursor-pointer duration-200 first:ml-[calc(50%-3.75rem)] last:mr-[calc(50%-3.75rem)] hover:scale-110`}
+					className={`w-3/4 h-1/2 sm:w-30 sm:h-20 relative shrink-0 snap-center transition cursor-pointer duration-200 first:ml-[calc(50%-3.75rem)] last:mr-[calc(50%-3.75rem)] hover:scale-110`}
 					key={`gallery-image-selector-image-${image.alt}`}
 					onClick={() => selectExactIdx(idx)}
 				>

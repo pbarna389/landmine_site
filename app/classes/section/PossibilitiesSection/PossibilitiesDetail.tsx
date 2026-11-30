@@ -29,7 +29,7 @@ export const PossibilitiesDetail = ({
 				<div className="space-y-6 lg:basis-[43%] 2xl:basis-[47%]">
 					{title && (
 						<h3
-							className={`possibilities-heading-text capitalize w-[70%] lg:w-1/3 text-center p-3.75 border border-black sm:absolute sm:-top-3 xl:left-[4.1%] 2xl:left-[4.4%] ${isEvenElement ? 'text-start' : 'text-end'}`}
+							className={`possibilities-heading-text capitalize min-w-fit sm:w-[70%] lg:w-1/3 text-center p-3.75 border border-black sm:absolute sm:-top-3 xl:left-[4.1%] 2xl:left-[4.4%] ${isEvenElement ? 'text-start' : 'text-end'}`}
 						>
 							{title}
 						</h3>

@@ -57,32 +57,33 @@ export const Gallery = ({ images, changeTime = 500 }: GalleryProps) => {
 	}
 
 	return (
-		<div className="w-full flex flex-col gap-7.5 items-center justify-center p-5">
-			<div className={`relative w-[85%] h-75 sm:w-[50vw] sm:h-[50vh]`}>
-				<GalleryButton setSelectedIdx={handleIdxUpdate} type="forward" />
-				<GalleryButton setSelectedIdx={handleIdxUpdate} type="backward" />
-				<div
-					className={`relative w-full h-full transition ${isTransitioning ? 'opacity-0' : 'opacity-100'}`}
-					style={{ transitionDuration: `${changeTime}ms` }}
-				>
-					<Image
-						className="select-none object-contain"
-						src={images[selectedIdx].src.src}
-						alt={images[selectedIdx].alt}
-						fill
-					/>
+		<div className="w-full flex flex-col-reverse gap-7.5 sm:flex-col items-center justify-center p-5">
+			{!isMobile && (
+				<div className={`relative w-[85%] h-75 sm:w-[50vw] sm:h-[50vh]`}>
+					<GalleryButton setSelectedIdx={handleIdxUpdate} type="forward" />
+					<GalleryButton setSelectedIdx={handleIdxUpdate} type="backward" />
+					<div
+						className={`relative w-full h-full transition ${isTransitioning ? 'opacity-0' : 'opacity-100'}`}
+						style={{ transitionDuration: `${changeTime}ms` }}
+					>
+						<Image
+							className="select-none object-contain"
+							src={images[selectedIdx].src.src}
+							alt={images[selectedIdx].alt}
+							fill
+						/>
+					</div>
 				</div>
-			</div>
+			)}
 			<p className="font-semibold text-white select-none">
 				{nextIdx + 1} / {images.length}
 			</p>
-			{!isMobile && (
-				<GalleryImageSelector
-					images={images}
-					selectedIdx={nextIdx}
-					selectExactIdx={selectExactIdx}
-				/>
-			)}
+
+			<GalleryImageSelector
+				images={images}
+				selectedIdx={nextIdx}
+				selectExactIdx={selectExactIdx}
+			/>
 		</div>
 	)
 }
