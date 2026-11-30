@@ -2,6 +2,8 @@
 
 import Image from 'next/image'
 
+import { useEffect, useRef } from 'react'
+
 import type { GalleryRelatedProps } from '@/types'
 
 type GalleryImageSelectorProps = Pick<GalleryRelatedProps, 'images'> & {
@@ -14,14 +16,42 @@ export const GalleryImageSelector = ({
 	selectedIdx,
 	selectExactIdx
 }: GalleryImageSelectorProps) => {
+	const containerRef = useRef<HTMLDivElement | null>(null)
+	const selectedRef = useRef<HTMLButtonElement | null>(null)
+
+	useEffect(() => {
+		const containerRect = containerRef.current?.getBoundingClientRect()
+		const selectedRect = selectedRef.current?.getBoundingClientRect()
+
+		if (!selectedRect || !containerRect) return
+
+		const distance = selectedRect.left - containerRect.left
+
+		const selectedCenter = distance + selectedRect.width / 2
+		const containerCenter = containerRect.width / 2
+
+		const scrollDistance = selectedCenter - containerCenter
+
+		console.log(containerRef.current?.scrollWidth, containerRef.current?.clientWidth)
+
+		containerRef.current?.scrollBy({
+			left: scrollDistance,
+			behavior: 'smooth'
+		})
+	}, [selectedIdx])
+
 	return (
-		<div className="flex flex-row flex-nowrap gap-10 select-none">
+		<div
+			ref={containerRef}
+			className="flex flex-row flex-nowrap gap-10 items-center h-35 overflow-x-auto overflow-y-hidden w-full min-w-0 select-none scrollbar-none snap-x snap-mandatory"
+		>
 			{images.map((image, idx) => (
 				<button
+					ref={idx === selectedIdx ? selectedRef : null}
 					aria-label={`Galéria kép kiválasztása: ${image.alt}`}
 					aria-pressed={selectedIdx === idx}
 					type="button"
-					className={`w-30 h-20 relative transition cursor-pointer duration-200 hover:scale-110`}
+					className={`w-30 h-20 relative shrink-0 snap-center transition cursor-pointer duration-200 first:ml-[calc(50%-3.75rem)] last:mr-[calc(50%-3.75rem)] hover:scale-110`}
 					key={`gallery-image-selector-image-${image.alt}`}
 					onClick={() => selectExactIdx(idx)}
 				>

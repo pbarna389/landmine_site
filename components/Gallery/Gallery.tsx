@@ -28,6 +28,8 @@ export const Gallery = ({ images, changeTime = 500 }: GalleryProps) => {
 	}, [])
 
 	const selectExactIdx = (idx: number) => {
+		if (nextIdx === idx) return
+
 		if (timeoutRef.current) {
 			clearTimeout(timeoutRef.current)
 		}
