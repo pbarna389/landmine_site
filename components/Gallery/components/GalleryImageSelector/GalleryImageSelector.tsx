@@ -32,8 +32,6 @@ export const GalleryImageSelector = ({
 
 		const scrollDistance = selectedCenter - containerCenter
 
-		console.log(containerRef.current?.scrollWidth, containerRef.current?.clientWidth)
-
 		containerRef.current?.scrollBy({
 			left: scrollDistance,
 			behavior: 'smooth'
