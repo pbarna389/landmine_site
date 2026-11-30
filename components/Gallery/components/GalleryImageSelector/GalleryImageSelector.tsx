@@ -4,6 +4,7 @@ import Image from 'next/image'
 
 import { useEffect, useRef } from 'react'
 
+import { getRectCalculations } from './utils'
 import type { GalleryRelatedProps } from '@/types'
 
 type GalleryImageSelectorProps = Pick<GalleryRelatedProps, 'images'> & {
@@ -25,10 +26,10 @@ export const GalleryImageSelector = ({
 
 		if (!selectedRect || !containerRect) return
 
-		const distance = selectedRect.left - containerRect.left
-
-		const selectedCenter = distance + selectedRect.width / 2
-		const containerCenter = containerRect.width / 2
+		const { selectedCenter, containerCenter } = getRectCalculations(
+			containerRect,
+			selectedRect
+		)
 
 		const scrollDistance = selectedCenter - containerCenter
 
@@ -45,29 +46,32 @@ export const GalleryImageSelector = ({
 
 		if (!containerRect) return
 
-		const containerCenter = containerRect?.width / 2
-
 		const { children } = e.currentTarget
-		const thumbnails = [...children]
+		const selectedThumbnail = [...children].reduce<{ minDistance: number; newIdx: number }>(
+			(obj, curr, idx) => {
+				const thumbnailRect = curr.getBoundingClientRect()
 
-		let minDistance = Number.POSITIVE_INFINITY
-		let newIdx = -1
+				const { selectedCenter: thumbnailCenter, containerCenter } = getRectCalculations(
+					containerRect,
+					thumbnailRect
+				)
 
-		thumbnails.forEach((thumbnail, idx) => {
-			const thumbnailRect = thumbnail.getBoundingClientRect()
+				const scrollDistance = Math.abs(thumbnailCenter - containerCenter)
 
-			const distance = thumbnailRect.left - containerRect.left
-			const thumbnailCenter = distance + thumbnailRect.width / 2
-			const scrollDistance = Math.abs(thumbnailCenter - containerCenter)
+				if (scrollDistance < obj.minDistance) {
+					return {
+						minDistance: scrollDistance,
+						newIdx: idx
+					}
+				}
 
-			if (scrollDistance < minDistance) {
-				minDistance = scrollDistance
-				newIdx = idx
-			}
-		})
+				return obj
+			},
+			{ minDistance: Number.POSITIVE_INFINITY, newIdx: -1 }
+		)
 
-		if (newIdx !== -1 && newIdx !== selectedIdx) {
-			selectExactIdx(newIdx)
+		if (selectedThumbnail.newIdx !== -1 && selectedThumbnail.newIdx !== selectedIdx) {
+			selectExactIdx(selectedThumbnail.newIdx)
 		}
 	}
 
