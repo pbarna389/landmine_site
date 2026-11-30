@@ -13,7 +13,7 @@ type PricesCardProps = {
 
 export const PricesCard = ({ card, idx }: PricesCardProps) => {
 	return (
-		<Card className="gap-5 rounded-none pt-0 pb-0 pr-0 pl-0 w-full lg:min-h-150 group">
+		<Card className="gap-5 rounded-none pt-0 pb-0 pr-0 pl-0 w-full lg:min-h-155 group">
 			<Card.Header className="classes-heading-text" idx={idx}>
 				{card.title.text}
 			</Card.Header>
