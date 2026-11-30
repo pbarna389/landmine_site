@@ -32,16 +32,50 @@ export const GalleryImageSelector = ({
 
 		const scrollDistance = selectedCenter - containerCenter
 
+		if (Math.abs(scrollDistance) < 1) return
+
 		containerRef.current?.scrollBy({
 			left: scrollDistance,
 			behavior: 'smooth'
 		})
 	}, [selectedIdx])
 
+	const handleScrollEnd = (e: React.UIEvent<HTMLDivElement, UIEvent>) => {
+		const containerRect = containerRef.current?.getBoundingClientRect()
+
+		if (!containerRect) return
+
+		const containerCenter = containerRect?.width / 2
+
+		const { children } = e.currentTarget
+		const thumbnails = [...children]
+
+		let minDistance = Number.POSITIVE_INFINITY
+		let newIdx = -1
+
+		thumbnails.forEach((thumbnail, idx) => {
+			const thumbnailRect = thumbnail.getBoundingClientRect()
+
+			const distance = thumbnailRect.left - containerRect.left
+			const thumbnailCenter = distance + thumbnailRect.width / 2
+			const scrollDistance = Math.abs(thumbnailCenter - containerCenter)
+
+			if (scrollDistance < minDistance) {
+				minDistance = scrollDistance
+				newIdx = idx
+			}
+		})
+
+		if (newIdx !== -1 && newIdx !== selectedIdx) {
+			selectExactIdx(newIdx)
+		}
+	}
+
 	return (
 		<div
 			ref={containerRef}
 			className="flex flex-row flex-nowrap gap-10 items-center h-35 overflow-x-auto overflow-y-hidden w-full min-w-0 select-none scrollbar-none snap-x snap-mandatory"
+			onScrollEnd={handleScrollEnd}
 		>
 			{images.map((image, idx) => (
 				<button
