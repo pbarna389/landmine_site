@@ -14,7 +14,7 @@ export const HeroCarouselTextParent = ({
 
 	return (
 		<div
-			className={`absolute z-5 text-[clamp(39px,15vw,65px)] leading-[clamp(39px,15vw,65px)] w-full text-center font-montserrat font-bold transition-all ${elementPos.duration} transform -translate-1/2 sm:leading-13 sm:text-[56px] md:w-fit md:text-[60px] 2xl:text-[68px] md:translate-0 md:text-left ${loadState ? elementPos.end : elementPos.start}`}
+			className={`absolute z-5 text-[clamp(35px,11vw,48px)] leading-[clamp(35px,11vw,48px)] w-full text-center font-montserrat font-bold transition-all ${elementPos.duration} transform -translate-1/2 sm:leading-13 sm:text-[56px] md:w-fit md:text-[60px] 2xl:text-[68px] md:translate-0 md:text-left ${loadState ? elementPos.end : elementPos.start}`}
 		>
 			{children}
 		</div>
