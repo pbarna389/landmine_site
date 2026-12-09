@@ -4,6 +4,7 @@ const subNavbarHandlersInitialState = {
 	handleNavbarClick: (_route: string, _baseHref: string) => {},
 	handleSidebarState: () => {},
 	handleOutsideClick: () => {},
+	handleAnimationCloseTrigger: () => {},
 	handlePointerEnter: (
 		_route: string,
 		_layer: number,

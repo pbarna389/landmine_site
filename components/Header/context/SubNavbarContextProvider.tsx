@@ -1,7 +1,7 @@
 'use client'
 
 import type { PropsWithChildren } from 'react'
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useMemo, useRef, useState } from 'react'
 
 import { useOutsideClick } from '@/hooks/useOutsideClick'
 import type { RouteState } from './types'
@@ -20,6 +20,9 @@ export const SubNavbarContextProvider = ({ children }: PropsWithChildren) => {
 	const [state, setState] = useState<RouteState>(stateInitialValues)
 	const ref = useRef<HTMLDivElement | null>(null)
 
+	const [isAnimating, setIsAnimating] = useState<boolean>(false)
+	const animationRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+
 	const handleOutsideClick = useCallback(() => {
 		setState({
 			isSidebarOpen: false,
@@ -29,6 +32,24 @@ export const SubNavbarContextProvider = ({ children }: PropsWithChildren) => {
 	}, [])
 
 	const modifiedRef = useOutsideClick(handleOutsideClick, ref)
+
+	const handleAnimationCloseTrigger = () => {
+		if (animationRef.current !== null) {
+			clearTimeout(animationRef.current)
+
+			animationRef.current = null
+		}
+
+		setIsAnimating(true)
+
+		animationRef.current = setTimeout(() => {
+			animationRef.current = null
+
+			setIsAnimating(false)
+
+			handleOutsideClick()
+		}, 200)
+	}
 
 	const handleSidebarState = useCallback(() => {
 		setState((prev) => ({
@@ -107,18 +128,25 @@ export const SubNavbarContextProvider = ({ children }: PropsWithChildren) => {
 		[state.selectedRoute, handleNavbarClick]
 	)
 
+	const animationState = useMemo(() => {
+		return { isAnimating }
+	}, [isAnimating])
+
 	return (
 		<SubNavbarRefContext value={{ ref: modifiedRef }}>
 			<SubNavbarHandlersContext
 				value={{
 					handleNavbarClick,
 					handleOutsideClick,
+					handleAnimationCloseTrigger,
 					handlePointerEnter,
 					handleSidebarState,
 					handleBackNavigation
 				}}
 			>
-				<SubNavbarStateContext value={{ state, setState }}>{children}</SubNavbarStateContext>
+				<SubNavbarStateContext value={{ state, setState, animationState }}>
+					{children}
+				</SubNavbarStateContext>
 			</SubNavbarHandlersContext>
 		</SubNavbarRefContext>
 	)
