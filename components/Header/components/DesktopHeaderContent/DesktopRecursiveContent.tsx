@@ -61,10 +61,15 @@ export const DesktopRecursiveContent = ({
 
 	return (
 		<>
-			<div className="flex gap-2">
+			<div className="flex gap-x-[5vw] gap-y-5 flex-wrap w-full border-b border-b-white-500 p-4 pl-0 pr-0 items-center justify-evenly ">
 				{subChild.map((child, idx) => {
+					const routeIncluded = selectedRoute.some((route) =>
+						route.routeHref.includes(child.href)
+					)
+
 					return (
 						<Link
+							className={`relative z-3 min-w-[15vw] font-montserrat uppercase flex items-center justify-center gap-0.5 text-[16.4px] font-bold tracking-[2px] h-full transition-all duration-300 cursor-pointer hover:text-hover active:text-hover after:absolute after:content-[''] after:w-full after:scale-x-0 after:origin-right after:h-0.5 after:bottom-0 after:left-0 after:transition-transform after:bg-hover hover:after:w-full hover:after:scale-x-100 hover:after:origin-left active:after:scale-x-100 active:after:w-full active:after:origin-left ${routeIncluded ? 'after:scale-x-100 text-hover brightness-125' : 'text-white'}`}
 							href={`${parent.routeHref}${child.href}${createdHash ? `#${createdHash}` : ''}`}
 							aria-label={`navigációs al-link, szint: ${recursionLayer}, cél: ${child.text}`}
 							key={`navbar-recursive-array-child-${child.text}`}

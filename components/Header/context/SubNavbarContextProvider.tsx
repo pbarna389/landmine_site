@@ -16,8 +16,6 @@ const stateInitialValues: RouteState = {
 	selectedRoute: null
 }
 
-// TODO: Update the href creation - it could be calculated on creation
-
 export const SubNavbarContextProvider = ({ children }: PropsWithChildren) => {
 	const [state, setState] = useState<RouteState>(stateInitialValues)
 	const ref = useRef<HTMLDivElement | null>(null)
