@@ -18,7 +18,6 @@ const stateInitialValues: RouteState = {
 
 export const SubNavbarContextProvider = ({ children }: PropsWithChildren) => {
 	const [state, setState] = useState<RouteState>(stateInitialValues)
-	const ref = useRef<HTMLDivElement | null>(null)
 
 	const [isAnimating, setIsAnimating] = useState<{
 		isAnimating: boolean
@@ -27,6 +26,8 @@ export const SubNavbarContextProvider = ({ children }: PropsWithChildren) => {
 		isAnimating: false,
 		status: 'idle'
 	})
+
+	const ref = useRef<HTMLDivElement | null>(null)
 
 	const animationFadeInRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 	const animationFadeOutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -41,12 +42,22 @@ export const SubNavbarContextProvider = ({ children }: PropsWithChildren) => {
 
 	const modifiedRef = useOutsideClick(handleOutsideClick, ref)
 
-	const handleAnimationCloseTrigger = () => {
+	const clearTimeouts = () => {
 		if (animationFadeOutRef.current !== null) {
 			clearTimeout(animationFadeOutRef.current)
 
 			animationFadeOutRef.current = null
 		}
+
+		if (animationFadeInRef.current !== null) {
+			clearTimeout(animationFadeInRef.current)
+
+			animationFadeInRef.current = null
+		}
+	}
+
+	const handleAnimationCloseTrigger = () => {
+		clearTimeouts()
 
 		setIsAnimating({
 			isAnimating: true,
@@ -115,22 +126,32 @@ export const SubNavbarContextProvider = ({ children }: PropsWithChildren) => {
 		(route: string, layer: number, childIdx: number, addedHref: string) => {
 			if (state.selectedRoute?.[layer]?.routeName === route) return null
 
-			if (animationFadeOutRef.current !== null) {
-				clearTimeout(animationFadeOutRef.current)
-
-				animationFadeOutRef.current = null
-			}
-
-			if (animationFadeInRef.current !== null) {
-				clearTimeout(animationFadeInRef.current)
-
-				animationFadeInRef.current = null
-			}
+			clearTimeouts()
 
 			if (layer === 0) {
+				if (state.selectedRoute === null) {
+					setIsAnimating({
+						isAnimating: true,
+						status: 'enter'
+					})
+
+					handleNavbarClick(route, addedHref)
+
+					animationFadeInRef.current = setTimeout(() => {
+						setIsAnimating({
+							isAnimating: false,
+							status: 'idle'
+						})
+
+						animationFadeInRef.current = null
+					}, 300)
+
+					return
+				}
+
 				setIsAnimating({
 					isAnimating: true,
-					status: state.selectedRoute === null ? 'enter' : 'change-out'
+					status: 'change-in'
 				})
 
 				animationFadeOutRef.current = setTimeout(() => {
