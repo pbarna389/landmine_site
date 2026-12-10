@@ -13,7 +13,7 @@ export const DesktopNavbarContent = () => {
 	return (
 		<div ref={ref} className="flex gap-5.25 items-center justify-center text-black">
 			{enabledElements.map((link) =>
-				!link.content ? (
+				!link.content || (link.content && link.navContentEnabled === false) ? (
 					<DesktopLink key={`navbar-desktop-link-${link.text}`} link={link} />
 				) : (
 					<DesktopNavbarExpander
