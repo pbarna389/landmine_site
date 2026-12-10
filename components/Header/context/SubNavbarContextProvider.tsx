@@ -4,7 +4,7 @@ import type { PropsWithChildren } from 'react'
 import { useCallback, useMemo, useRef, useState } from 'react'
 
 import { useOutsideClick } from '@/hooks/useOutsideClick'
-import type { RouteState } from './types'
+import type { AnimationState, RouteState } from './types'
 
 import { SubNavbarHandlersContext } from './SubNavbarHandlersContext'
 import { SubNavbarRefContext } from './SubNavbarRefContext'
@@ -19,10 +19,7 @@ const stateInitialValues: RouteState = {
 export const SubNavbarContextProvider = ({ children }: PropsWithChildren) => {
 	const [state, setState] = useState<RouteState>(stateInitialValues)
 
-	const [isAnimating, setIsAnimating] = useState<{
-		isAnimating: boolean
-		status: 'enter' | 'leave' | 'change-in' | 'change-out' | 'idle'
-	}>({
+	const [isAnimating, setIsAnimating] = useState<AnimationState>({
 		isAnimating: false,
 		status: 'idle'
 	})
@@ -132,6 +129,7 @@ export const SubNavbarContextProvider = ({ children }: PropsWithChildren) => {
 				if (state.selectedRoute === null) {
 					setIsAnimating({
 						isAnimating: true,
+						layer: layer + 1,
 						status: 'enter'
 					})
 
@@ -189,10 +187,35 @@ export const SubNavbarContextProvider = ({ children }: PropsWithChildren) => {
 
 			if (newRoute) newRoute[layer - 1] = { ...newRoute[layer - 1], selectedChild: childIdx }
 
-			setState((prev) => ({
-				...prev,
-				selectedRoute: newRoute
-			}))
+			setIsAnimating({
+				isAnimating: true,
+				status: 'change-out',
+				layer: layer + 1
+			})
+
+			animationFadeOutRef.current = setTimeout(() => {
+				setState((prev) => ({
+					...prev,
+					selectedRoute: newRoute
+				}))
+
+				setIsAnimating({
+					isAnimating: true,
+					status: 'change-in',
+					layer: layer + 1
+				})
+
+				animationFadeOutRef.current = null
+			}, 150)
+
+			animationFadeInRef.current = setTimeout(() => {
+				setIsAnimating({
+					isAnimating: false,
+					status: 'idle'
+				})
+
+				animationFadeInRef.current = null
+			}, 300)
 		},
 		[state.selectedRoute, handleNavbarClick]
 	)

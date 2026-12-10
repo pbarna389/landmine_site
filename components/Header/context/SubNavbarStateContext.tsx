@@ -2,13 +2,10 @@
 
 import { createContext } from 'react'
 
-import type { RouteState } from './types'
+import type { AnimationState, RouteState } from './types'
 
 const subNavbarStateInitialValues: {
-	animationState: {
-		isAnimating: boolean
-		status: 'idle' | 'enter' | 'leave' | 'change-in' | 'change-out'
-	}
+	animationState: AnimationState
 	setState: React.Dispatch<React.SetStateAction<RouteState>>
 	state: RouteState
 } = {
