@@ -1,7 +1,7 @@
 'use client'
 
 import type { PropsWithChildren } from 'react'
-import { useCallback, useMemo, useRef, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 
 import { useOutsideClick } from '@/hooks/useOutsideClick'
 import type { AnimationState, RouteState } from './types'
@@ -19,7 +19,7 @@ const stateInitialValues: RouteState = {
 export const SubNavbarContextProvider = ({ children }: PropsWithChildren) => {
 	const [state, setState] = useState<RouteState>(stateInitialValues)
 
-	const [isAnimating, setIsAnimating] = useState<AnimationState>({
+	const [animationState, setAnimationState] = useState<AnimationState>({
 		isAnimating: false,
 		status: 'idle'
 	})
@@ -56,7 +56,7 @@ export const SubNavbarContextProvider = ({ children }: PropsWithChildren) => {
 	const handleAnimationCloseTrigger = () => {
 		clearTimeouts()
 
-		setIsAnimating({
+		setAnimationState({
 			isAnimating: true,
 			status: 'leave'
 		})
@@ -64,7 +64,7 @@ export const SubNavbarContextProvider = ({ children }: PropsWithChildren) => {
 		animationFadeOutRef.current = setTimeout(() => {
 			animationFadeOutRef.current = null
 
-			setIsAnimating({
+			setAnimationState({
 				isAnimating: false,
 				status: 'idle'
 			})
@@ -121,13 +121,20 @@ export const SubNavbarContextProvider = ({ children }: PropsWithChildren) => {
 
 	const handlePointerEnter = useCallback(
 		(route: string, layer: number, childIdx: number, addedHref: string) => {
-			if (state.selectedRoute?.[layer]?.routeName === route) return null
-
 			clearTimeouts()
+
+			if (state.selectedRoute?.[layer]?.routeName === route) {
+				setAnimationState({
+					isAnimating: false,
+					status: 'idle'
+				})
+
+				return
+			}
 
 			if (layer === 0) {
 				if (state.selectedRoute === null) {
-					setIsAnimating({
+					setAnimationState({
 						isAnimating: true,
 						layer: layer + 1,
 						status: 'enter'
@@ -136,7 +143,7 @@ export const SubNavbarContextProvider = ({ children }: PropsWithChildren) => {
 					handleNavbarClick(route, addedHref)
 
 					animationFadeInRef.current = setTimeout(() => {
-						setIsAnimating({
+						setAnimationState({
 							isAnimating: false,
 							status: 'idle'
 						})
@@ -147,14 +154,14 @@ export const SubNavbarContextProvider = ({ children }: PropsWithChildren) => {
 					return
 				}
 
-				setIsAnimating({
+				setAnimationState({
 					isAnimating: true,
 					status: 'change-in'
 				})
 
 				animationFadeOutRef.current = setTimeout(() => {
 					handleNavbarClick(route, addedHref)
-					setIsAnimating({
+					setAnimationState({
 						isAnimating: true,
 						status: 'change-out'
 					})
@@ -163,7 +170,7 @@ export const SubNavbarContextProvider = ({ children }: PropsWithChildren) => {
 				}, 150)
 
 				animationFadeInRef.current = setTimeout(() => {
-					setIsAnimating({
+					setAnimationState({
 						isAnimating: false,
 						status: 'idle'
 					})
@@ -187,7 +194,7 @@ export const SubNavbarContextProvider = ({ children }: PropsWithChildren) => {
 
 			if (newRoute) newRoute[layer - 1] = { ...newRoute[layer - 1], selectedChild: childIdx }
 
-			setIsAnimating({
+			setAnimationState({
 				isAnimating: true,
 				status: 'change-out',
 				layer: layer + 1
@@ -199,7 +206,7 @@ export const SubNavbarContextProvider = ({ children }: PropsWithChildren) => {
 					selectedRoute: newRoute
 				}))
 
-				setIsAnimating({
+				setAnimationState({
 					isAnimating: true,
 					status: 'change-in',
 					layer: layer + 1
@@ -209,7 +216,7 @@ export const SubNavbarContextProvider = ({ children }: PropsWithChildren) => {
 			}, 150)
 
 			animationFadeInRef.current = setTimeout(() => {
-				setIsAnimating({
+				setAnimationState({
 					isAnimating: false,
 					status: 'idle'
 				})
@@ -219,10 +226,6 @@ export const SubNavbarContextProvider = ({ children }: PropsWithChildren) => {
 		},
 		[state.selectedRoute, handleNavbarClick]
 	)
-
-	const animationState = useMemo(() => {
-		return isAnimating
-	}, [isAnimating])
 
 	return (
 		<SubNavbarRefContext value={{ ref: modifiedRef }}>
