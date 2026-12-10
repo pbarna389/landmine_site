@@ -38,6 +38,8 @@ export const DesktopRecursiveContent = ({
 	}
 
 	if (!Array.isArray(subChild)) {
+		if (!subChild.enabled || (subChild.enabled && !subChild.navContentEnabled)) return
+
 		return (
 			<>
 				<Link
@@ -64,12 +66,19 @@ export const DesktopRecursiveContent = ({
 		)
 	}
 
-	const selectedElement = parent.selectedChild ? parent.selectedChild : 0
+	const selectedElement = parent.selectedChild ?? 0
+	const filteredChild = subChild.filter(
+		(child) => child.enabled === true && child.navContentEnabled === true
+	)
+
+	if (filteredChild.length === 0) return null
+
+	const selectedContent = filteredChild[selectedElement]?.content
 
 	return (
 		<>
 			<div className="flex gap-x-[5vw] gap-y-5 flex-wrap w-full border-b border-b-white-500 p-4 pl-0 pr-0 items-stretch s- justify-center">
-				{subChild.map((child, idx) => {
+				{filteredChild.map((child, idx) => {
 					const routeIncluded = selectedRoute.some((route) =>
 						route.routeHref.includes(child.href)
 					)
@@ -91,11 +100,11 @@ export const DesktopRecursiveContent = ({
 					)
 				})}
 			</div>
-			{subChild[selectedElement].content && (
+			{selectedContent && (
 				<DesktopRecursiveContent
 					recursionLayer={recursionLayer + 1}
 					createdHash={createdHash}
-					subChild={subChild[selectedElement].content}
+					subChild={selectedContent}
 				/>
 			)}
 		</>
