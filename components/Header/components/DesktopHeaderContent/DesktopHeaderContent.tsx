@@ -20,7 +20,7 @@ export const DesktopHeaderContent = () => {
 				src={Logo1}
 				alt="logo"
 				role="banner"
-				className="block w-25 mb-1 object-contain select-none lg:w-38 lg:pt-1 lg:mb-0"
+				className="lg:block w-25 mb-1 object-contain select-none lg:w-38 lg:pt-1 lg:mb-0"
 				loading="eager"
 				preload
 			/>

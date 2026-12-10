@@ -7,13 +7,13 @@ import { DesktopNavbarContent } from './DesktopNavbarContent'
 import { useSubNavbarHandlers } from '../../context'
 
 export const DesktopNavbar = () => {
-	const { handleOutsideClick } = useSubNavbarHandlers()
+	const { handleAnimationCloseTrigger } = useSubNavbarHandlers()
 
 	return (
 		<nav
 			aria-label="Fő navigáció - asztali PC"
 			className="flex justify-center items-center gap-8.5"
-			onPointerLeave={handleOutsideClick}
+			onPointerLeave={handleAnimationCloseTrigger}
 		>
 			<DesktopNavbarContent />
 
