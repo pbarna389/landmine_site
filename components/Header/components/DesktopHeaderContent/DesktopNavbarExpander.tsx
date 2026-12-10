@@ -14,7 +14,6 @@ type DesktopNavbarExpanderProps = {
 	link: NavItem
 }
 
-// TODO: finish the recursive wrapper design
 // TODO: HANDLE THE KEYBOARD USAGE
 
 export const DesktopNavbarExpander = ({ link }: DesktopNavbarExpanderProps) => {
@@ -47,7 +46,7 @@ export const DesktopNavbarExpander = ({ link }: DesktopNavbarExpanderProps) => {
 			{state.isOpen && thisRouteCurrentlySelected && (
 				<>
 					<div
-						className={`bg-black/75 absolute z-2 top-[3.22rem] left-0 w-full flex flex-col items-center justify-center text-white before:absolute before:w-screen before:-top-4 before:h-5 before:left-0 duration-200 origin-top ${animationState.isAnimating ? 'opacity-0' : 'opacity-100'}`}
+						className={`bg-black/75 absolute z-2 top-[3.22rem] left-0 w-full opacity-0 flex flex-col items-center justify-center text-white before:absolute before:w-screen before:-top-4 before:h-5 before:left-0 duration-300 origin-top ${animationState.status === 'change-out' || animationState.status === 'change-in' ? 'duration-150' : 'duration-300'} ${animationState.status === 'leave' || animationState.status === 'change-out' ? 'opacity-0' : 'opacity-100'} ${animationState.status === 'enter' || animationState.status === 'change-in' ? 'starting:opacity-0' : ''}`}
 					>
 						<DesktopRecursiveContent
 							recursionLayer={1}

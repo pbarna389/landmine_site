@@ -19,7 +19,8 @@ export const DesktopRecursiveContent = ({
 	createdHash
 }: DesktopRecursiveContentProps) => {
 	const {
-		state: { selectedRoute }
+		state: { selectedRoute },
+		animationState
 	} = useSubNavbarState()
 
 	const parent = selectedRoute?.[recursionLayer - 1]
@@ -69,7 +70,7 @@ export const DesktopRecursiveContent = ({
 
 					return (
 						<Link
-							className={`relative z-3 w-[15vw] truncate text-center font-montserrat uppercase gap-0.5 text-[14px] font-bold tracking-[2px] h-full transition-all duration-300 cursor-pointer hover:text-hover active:text-hover after:absolute after:content-[''] after:w-full after:scale-x-0 after:origin-right after:h-0.5 after:bottom-0 after:left-0 after:transition-transform after:bg-hover hover:after:w-full hover:after:scale-x-100 hover:after:origin-left active:after:scale-x-100 active:after:w-full active:after:origin-left ${routeIncluded ? 'scale-105 after:scale-x-100 text-hover brightness-125' : 'text-white'}`}
+							className={`relative z-3 w-[15vw] truncate text-center font-montserrat uppercase gap-0.5 text-[14px] font-bold tracking-[2px] h-full transition-all duration-300 cursor-pointer hover:text-hover active:text-hover after:absolute after:content-[''] after:w-full after:scale-x-0 after:origin-right after:h-0.5 after:bottom-0 after:left-0 after:transition-transform after:bg-hover hover:after:w-full hover:after:scale-x-100 hover:after:origin-left active:after:scale-x-100 active:after:w-full active:after:origin-left ${routeIncluded ? 'scale-105 after:scale-x-100 text-hover brightness-125' : 'text-white'}  ${animationState.isAnimating && animationState.status === 'change-out' ? 'opacity-0' : 'opacity-100'}`}
 							href={`${parent.routeHref}${child.href}${createdHash ? `#${createdHash}` : ''}`}
 							aria-label={`navigációs al-link, szint: ${recursionLayer}, cél: ${child.text}`}
 							key={`navbar-recursive-array-child-${child.text}`}
