@@ -18,7 +18,7 @@ export const ArticleMainContent = async () => {
 
 	return (
 		<>
-			<div id={NAVIGATION_HEADING_ID_REFERENCE} className="scroll-mt-15">
+			<div id={NAVIGATION_HEADING_ID_REFERENCE} className="scroll-mt-20.5">
 				<Heading
 					text={title}
 					className="text-center capitalize lg:after:transform text-[200%] sm:text-[220%] md:text-[226%] lg:text-[226%] xl:text-[315%] lg:after:-translate-x-1/2 lg:after:left-1/2 font-montserrat"
@@ -30,7 +30,7 @@ export const ArticleMainContent = async () => {
 			</article>
 			<nav
 				id={NAVIGATION_NAVBAR_ID_REFERENCE}
-				className="grid grid-cols-1 w-full scroll-mt-15 sm:grid-cols-2 sm:w-fit lg:grid-cols-3 lg:flex-row xl:grid-cols-4 wrap gap-6 *:text-black"
+				className="grid grid-cols-1 w-full scroll-mt-20.5 sm:grid-cols-2 sm:w-fit lg:grid-cols-3 lg:flex-row xl:grid-cols-4 wrap gap-6 *:text-black"
 			>
 				{filters.map((link) => (
 					<SubrouteLink
