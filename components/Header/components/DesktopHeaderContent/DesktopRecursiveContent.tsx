@@ -77,7 +77,9 @@ export const DesktopRecursiveContent = ({
 
 	return (
 		<>
-			<div className="flex gap-x-[5vw] gap-y-5 flex-wrap w-full border-b border-b-white-500 p-4 pl-0 pr-0 items-stretch s- justify-center">
+			<div
+				className={`flex gap-x-[5vw] gap-y-5 flex-wrap w-full border-b border-b-white-500 p-4 pl-0 pr-0 items-stretch s- justify-center transition-opacity duration-300 starting:opacity-0 opacity-100`}
+			>
 				{filteredChild.map((child, idx) => {
 					const routeIncluded = selectedRoute.some((route) =>
 						route.routeHref.includes(child.href)
