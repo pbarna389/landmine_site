@@ -12,7 +12,7 @@ export const DesktopNavbar = () => {
 	return (
 		<nav
 			aria-label="Fő navigáció - asztali PC"
-			className="flex justify-center items-center gap-8.5"
+			className="hidden lg:flex justify-center items-center gap-8.5"
 			onPointerLeave={handleAnimationCloseTrigger}
 		>
 			<DesktopNavbarContent />
