@@ -21,7 +21,7 @@ export const MainContent = async ({ children }: React.PropsWithChildren) => {
 
 	return (
 		<>
-			<div className="scroll-mt-15" id={NAVIGATION_HEADING_ID_REFERENCE}>
+			<div className="scroll-mt-20.5" id={NAVIGATION_HEADING_ID_REFERENCE}>
 				<Heading
 					text={title}
 					className="font-montserrat normal-case text-center text-[40px] sm:normal-case sm:text-[42px] md:text-[42px] lg:text-[210%] lg:after:transform lg:after:-translate-x-1/2 lg:after:left-1/2 xl:text-[290%] 2xl:text-[300%]"
@@ -32,7 +32,7 @@ export const MainContent = async ({ children }: React.PropsWithChildren) => {
 			</article>
 			<nav
 				id={NAVIGATION_NAVBAR_ID_REFERENCE}
-				className="flex scroll-mt-15 flex-col md:flex-row wrap lg:w-fit gap-10 xl:gap-6"
+				className="flex scroll-mt-20.5 flex-col md:flex-row wrap lg:w-fit gap-10 xl:gap-6"
 			>
 				{sortedLinks.map((link) => (
 					<SubrouteLink

@@ -33,7 +33,7 @@ export default async function VideoCategoryLayout({
 			<div className="w-full text-center p-5 pt-0 space-y-5">
 				<h2
 					id={NAVIGATION_HEADING_ID_REFERENCE}
-					className="scroll-mt-15 font-bold text-xl capitalize lg:text-[56px]"
+					className="scroll-mt-20.5 font-bold text-xl capitalize lg:text-[56px]"
 				>
 					{text}
 				</h2>
@@ -43,7 +43,7 @@ export default async function VideoCategoryLayout({
 			</div>
 			<nav
 				id={NAVIGATION_NAVBAR_ID_REFERENCE}
-				className="flex scroll-mt-15 flex-wrap p-0 pt-5 sm:p-5 items-center justify-center gap-5"
+				className="flex scroll-mt-20.5 flex-wrap p-0 pt-5 sm:p-5 items-center justify-center gap-5"
 			>
 				{content.map((link) => (
 					<CategoryLink key={`cat-link-${link.id}`} id={link.id} text={link.title} />

@@ -6,7 +6,7 @@ export default function HomePage() {
 	return (
 		<main
 			id={NAVIGATION_HEADING_ID_REFERENCE}
-			className="wrapper-base scroll-mt-15 min-h-screen justify-center bg-black"
+			className="wrapper-base scroll-mt-20.5 min-h-screen justify-center bg-black"
 		>
 			<h1 className="text-2xl  text-white">Homepage</h1>
 		</main>
