@@ -14,7 +14,7 @@ export const useResizedContentOffset = (isMounted: boolean) => {
 			setContentHeight({ value: element.offsetHeight })
 		})
 
-		resizeObserver.observe(element)
+		resizeObserver.observe(element, { box: 'border-box' })
 
 		setContentHeight({ value: element.offsetHeight })
 
