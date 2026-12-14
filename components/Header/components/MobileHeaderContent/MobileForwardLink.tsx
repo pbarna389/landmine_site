@@ -16,7 +16,7 @@ export const MobileSubRouteForward = ({
 }) => {
 	const { handlePointerEnter } = useSubNavbarHandlers()
 
-	const handlePointerDown = () => {
+	const handleClick = () => {
 		handlePointerEnter(link.text, currentLength - 1, 0, `${link.href}`)
 
 		if (!link.content) return
@@ -34,7 +34,7 @@ export const MobileSubRouteForward = ({
 			type="button"
 			aria-label="mobil szubkategória választó"
 			className="absolute right-0 p-2 h-full flex items-center"
-			onClick={handlePointerDown}
+			onClick={handleClick}
 		>
 			<Icons variants={'chevronRight'} />
 		</button>
