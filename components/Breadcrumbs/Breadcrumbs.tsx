@@ -25,12 +25,12 @@ export default function Breadcrumbs() {
 				aria-label="Főoldal"
 				href="/"
 			>
-				<Icons iconVars={'home'} />
+				<Icons variants={'home'} />
 			</Link>
 			{generatedLinks.map((route, idx) => (
 				<div className="flex gap-2.5" key={`breadcrumbs-link-${route}-${idx}`}>
 					<span className="cursor-default">
-						<Icons iconVars={'chevronLeft'} />
+						<Icons variants={'chevronLeft'} />
 					</span>
 					<Link
 						aria-label={`Aloldal-${convertRoute[route] ? convertRoute[route] : route}`}

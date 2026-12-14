@@ -76,6 +76,7 @@ export const SubNavbarContextProvider = ({ children }: PropsWithChildren) => {
 	const handleSidebarState = useCallback(() => {
 		setState((prev) => ({
 			...prev,
+			selectedRoute: null,
 			isSidebarOpen: !prev.isSidebarOpen
 		}))
 	}, [setState])

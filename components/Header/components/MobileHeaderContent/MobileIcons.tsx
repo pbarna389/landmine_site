@@ -17,7 +17,7 @@ export const MobileIcons = () => {
 					key={`nav-mobile-community-links-${link.site}`}
 				>
 					<span className="flex w-full justify-center gap-1.5 items-center ">
-						<Icons iconVars={link.site} />
+						<Icons variants={link.site} />
 						{link.site}
 					</span>
 				</Link>

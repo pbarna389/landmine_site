@@ -33,7 +33,7 @@ export default function Footer() {
 							<IconContext
 								value={{ color: 'black', size: `${link.site === 'telephone' ? '35' : '40'}` }}
 							>
-								<Icons iconVars={link.site as IconNames} />
+								<Icons variants={link.site as IconNames} />
 							</IconContext>
 						</Link>
 					))}
@@ -52,7 +52,7 @@ export default function Footer() {
 							<IconContext
 								value={{ color: 'black', size: `${link.site === 'telephone' ? '35' : '40'}` }}
 							>
-								<Icons iconVars={link.site as IconNames} />
+								<Icons variants={link.site as IconNames} />
 							</IconContext>
 						</Link>
 					))}
