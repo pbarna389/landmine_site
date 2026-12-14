@@ -13,8 +13,10 @@ type MobileLinkProps = {
 
 export const MobileLink = ({ link, callback, passDownHash }: MobileLinkProps) => {
 	const pathname = usePathname()
+	const updatedPathname = `${pathname}#heading`
 
-	const isCurrentActive = pathname === link.href || pathname.startsWith(`${link.href}`)
+	const isCurrentActive =
+		updatedPathname === link.href || updatedPathname.startsWith(`${link.href}`)
 
 	return (
 		<Link

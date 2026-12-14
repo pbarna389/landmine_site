@@ -1,29 +1,27 @@
 'use client'
 
+import { MobileSubRouteForward } from './MobileForwardLink'
 import { MobileLink } from './MobileLink'
 import { NAV_ELEMENTS } from '../../constants'
-import type { NavItem } from '../../constants/constants'
 import { useSubNavbarHandlers, useSubNavbarState } from '../../context'
 
 type MobileRoutesProps = {
-	content?: NavItem[]
 	passDownHash?: string | null
 	recursionLayer?: number
 }
 
-export const MobileRoutes = ({
-	content,
-	recursionLayer,
-	passDownHash
-}: MobileRoutesProps) => {
+export const MobileRoutes = ({ recursionLayer, passDownHash }: MobileRoutesProps) => {
 	const { handleOutsideClick } = useSubNavbarHandlers()
 	const { state } = useSubNavbarState()
 
 	const enabledElements = NAV_ELEMENTS.filter((element) => element.enabled === true)
 
-	const routes = content ? content : enabledElements
+	const routes = enabledElements
+	const currentSelectedRoute = state.selectedRoute
+		? routes.filter((route) => route.href === state.selectedRoute?.at(-1)?.routeHref)
+		: routes
 
-	return routes.map((link) => {
+	return currentSelectedRoute.map((link) => {
 		const parent =
 			state.selectedRoute && recursionLayer
 				? state.selectedRoute[recursionLayer - 1]
@@ -34,7 +32,7 @@ export const MobileRoutes = ({
 
 		return (
 			<li
-				className="basic route link w-full flex bg-header-mobile-bg border border-header-mobile-border"
+				className="relative w-full flex items-center bg-header-mobile-bg border border-header-mobile-border"
 				key={`mobile-navbar-link-${updatedLink.text}`}
 			>
 				<MobileLink
@@ -42,6 +40,9 @@ export const MobileRoutes = ({
 					callback={handleOutsideClick}
 					passDownHash={passDownHash}
 				/>
+				{updatedLink.content &&
+					updatedLink.enabled === true &&
+					updatedLink.navContentEnabled === true && <MobileSubRouteForward link={link} />}
 			</li>
 		)
 	})
