@@ -1,8 +1,11 @@
 'use client'
 
+import { useState } from 'react'
+
 import { MobileSubRouteForward } from './MobileForwardLink'
 import { MobileLink } from './MobileLink'
 import { NAV_ELEMENTS } from '../../constants'
+import type { NavItem } from '../../constants/constants'
 import { useSubNavbarHandlers, useSubNavbarState } from '../../context'
 
 type MobileRoutesProps = {
@@ -10,28 +13,22 @@ type MobileRoutesProps = {
 }
 
 export const MobileRoutes = ({ passDownHash }: MobileRoutesProps) => {
+	const [currentRoutes, setCurrentRoutes] = useState<NavItem[]>(
+		NAV_ELEMENTS.filter((element) => element.enabled && element.navContentEnabled)
+	)
+
 	const { handleOutsideClick } = useSubNavbarHandlers()
 	const { state } = useSubNavbarState()
 
-	const enabledElements = NAV_ELEMENTS.filter((element) => element.enabled === true)
-
-	const routes = enabledElements
-	const currentSelectedRoute = state.selectedRoute
-		? routes.filter((route) => route.href === state.selectedRoute?.at(-1)?.routeHref)
-		: routes
-
-	return currentSelectedRoute.map((link) => {
-		const parent =
-			state.selectedRoute && state.selectedRoute.length - 1
-				? state.selectedRoute[state.selectedRoute.length - 1]
-				: { routeHref: '' }
-		const newHref = `${parent.routeHref}${link.href}#heading`
+	return currentRoutes.map((link) => {
+		const parent = state.selectedRoute ? state.selectedRoute.at(-1) : { routeHref: '' }
+		const newHref = `${parent?.routeHref}${link.href}#heading`
 
 		const updatedLink = { ...link, href: newHref }
 
 		return (
 			<li
-				className="relative w-full flex items-center bg-header-mobile-bg border border-header-mobile-border"
+				className="relative w-full flex items-center justify-between bg-header-mobile-bg border border-header-mobile-border"
 				key={`mobile-navbar-link-${updatedLink.text}`}
 			>
 				<MobileLink
@@ -41,7 +38,9 @@ export const MobileRoutes = ({ passDownHash }: MobileRoutesProps) => {
 				/>
 				{updatedLink.content &&
 					updatedLink.enabled === true &&
-					updatedLink.navContentEnabled === true && <MobileSubRouteForward link={link} />}
+					updatedLink.navContentEnabled === true && (
+						<MobileSubRouteForward link={link} setCurrentRoutes={setCurrentRoutes} />
+					)}
 			</li>
 		)
 	})

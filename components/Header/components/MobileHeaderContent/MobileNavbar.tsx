@@ -14,7 +14,7 @@ export const MobileNavbar = () => {
 
 	return (
 		<>
-			<div ref={ref} className="portal-target">
+			<div ref={ref}>
 				<button
 					type="button"
 					aria-label={`${state.isSidebarOpen ? 'mobil navigációs menü bezárása' : 'mobil navigációs menü kinyitása'}`}
