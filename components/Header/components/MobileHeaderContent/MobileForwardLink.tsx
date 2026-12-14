@@ -4,18 +4,26 @@ import { Icons } from '@/components/Icons'
 
 import type { NavItem } from '../../constants/constants'
 import { useSubNavbarHandlers } from '../../context'
+import type { SelectedRouteType } from '../../context/types'
 
 export const MobileSubRouteForward = ({
 	link,
+	parentDetails,
 	setCurrentRoutes
 }: {
 	link: NavItem
+	parentDetails:
+		| SelectedRouteType
+		| {
+				routeHref: string
+		  }
+		| undefined
 	setCurrentRoutes: React.Dispatch<React.SetStateAction<NavItem[]>>
 }) => {
 	const { handlePointerEnter } = useSubNavbarHandlers()
 
 	const handlePointerDown = () => {
-		handlePointerEnter(link.text, 0, 0, link.href)
+		handlePointerEnter(link.text, 0, 0, `${parentDetails?.routeHref}${link.href}`)
 
 		if (link.content)
 			setCurrentRoutes(

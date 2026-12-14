@@ -1,4 +1,4 @@
-type SelectedRouteType = {
+export type SelectedRouteType = {
 	routeHref: string
 	routeName: string | null
 	selectedChild: number | null

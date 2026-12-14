@@ -12,13 +12,21 @@ type MobileRoutesProps = {
 	passDownHash?: string | null
 }
 
+const initialState = NAV_ELEMENTS.filter(
+	(element) => element.enabled && element.navContentEnabled
+)
+
 export const MobileRoutes = ({ passDownHash }: MobileRoutesProps) => {
-	const [currentRoutes, setCurrentRoutes] = useState<NavItem[]>(
-		NAV_ELEMENTS.filter((element) => element.enabled && element.navContentEnabled)
-	)
+	const [currentRoutes, setCurrentRoutes] = useState<NavItem[]>(initialState)
 
 	const { handleOutsideClick } = useSubNavbarHandlers()
 	const { state } = useSubNavbarState()
+
+	const handleLinkClick = () => {
+		handleOutsideClick()
+
+		setCurrentRoutes(initialState)
+	}
 
 	return currentRoutes.map((link) => {
 		const parent = state.selectedRoute ? state.selectedRoute.at(-1) : { routeHref: '' }
@@ -33,13 +41,17 @@ export const MobileRoutes = ({ passDownHash }: MobileRoutesProps) => {
 			>
 				<MobileLink
 					link={updatedLink}
-					callback={handleOutsideClick}
+					callback={handleLinkClick}
 					passDownHash={passDownHash}
 				/>
 				{updatedLink.content &&
 					updatedLink.enabled === true &&
 					updatedLink.navContentEnabled === true && (
-						<MobileSubRouteForward link={link} setCurrentRoutes={setCurrentRoutes} />
+						<MobileSubRouteForward
+							link={link}
+							setCurrentRoutes={setCurrentRoutes}
+							parentDetails={parent}
+						/>
 					)}
 			</li>
 		)
