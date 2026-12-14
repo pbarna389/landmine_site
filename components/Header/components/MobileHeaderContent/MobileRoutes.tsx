@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 
+import { MobileBackLink } from './MobileBackLink'
 import { MobileSubRouteForward } from './MobileForwardLink'
 import { MobileLink } from './MobileLink'
 import { NAV_ELEMENTS } from '../../constants'
@@ -12,14 +13,14 @@ type MobileRoutesProps = {
 	passDownHash?: string | null
 }
 
-const initialState = NAV_ELEMENTS.filter(
-	(element) => element.enabled && element.navContentEnabled
-)
+const initialState = [
+	[...NAV_ELEMENTS.filter((element) => element.enabled && element.navContentEnabled)]
+]
 
 export const MobileRoutes = ({ passDownHash }: MobileRoutesProps) => {
-	const [currentRoutes, setCurrentRoutes] = useState<NavItem[]>(initialState)
+	const [currentRoutes, setCurrentRoutes] = useState<NavItem[][]>(initialState)
 
-	const { handleOutsideClick } = useSubNavbarHandlers()
+	const { handleOutsideClick, handleBackNavigation } = useSubNavbarHandlers()
 	const { state } = useSubNavbarState()
 
 	const handleLinkClick = () => {
@@ -28,32 +29,43 @@ export const MobileRoutes = ({ passDownHash }: MobileRoutesProps) => {
 		setCurrentRoutes(initialState)
 	}
 
-	return currentRoutes.map((link) => {
-		const parent = state.selectedRoute ? state.selectedRoute.at(-1) : { routeHref: '' }
-		const newHref = `${parent?.routeHref}${link.href}#heading`
+	const handleBackwardClick = () => {
+		setCurrentRoutes((prev) => prev.slice(0, prev.length - 1))
 
-		const updatedLink = { ...link, href: newHref }
+		handleBackNavigation()
+	}
 
-		return (
-			<li
-				className="relative w-full flex items-center justify-between bg-header-mobile-bg border border-header-mobile-border"
-				key={`mobile-navbar-link-${updatedLink.text}`}
-			>
-				<MobileLink
-					link={updatedLink}
-					callback={handleLinkClick}
-					passDownHash={passDownHash}
-				/>
-				{updatedLink.content &&
-					updatedLink.enabled === true &&
-					updatedLink.navContentEnabled === true && (
-						<MobileSubRouteForward
-							link={link}
-							setCurrentRoutes={setCurrentRoutes}
-							parentDetails={parent}
+	return (
+		<>
+			{state.selectedRoute && <MobileBackLink callback={handleBackwardClick} />}
+			{currentRoutes?.at(-1)?.map((link) => {
+				const parent = state.selectedRoute ? state.selectedRoute.at(-1) : { routeHref: '' }
+				const newHref = `${parent?.routeHref}${link.href}`
+
+				const updatedLink = { ...link, href: newHref }
+
+				return (
+					<li
+						className="relative w-full flex items-center justify-between bg-header-mobile-bg border border-header-mobile-border"
+						key={`mobile-navbar-link-${updatedLink.text}`}
+					>
+						<MobileLink
+							link={updatedLink}
+							callback={handleLinkClick}
+							passDownHash={passDownHash}
 						/>
-					)}
-			</li>
-		)
-	})
+						{updatedLink.content &&
+							updatedLink.enabled === true &&
+							updatedLink.navContentEnabled === true && (
+								<MobileSubRouteForward
+									link={link}
+									currentLength={currentRoutes.length}
+									setCurrentRoutes={setCurrentRoutes}
+								/>
+							)}
+					</li>
+				)
+			})}
+		</>
+	)
 }

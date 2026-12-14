@@ -11,7 +11,11 @@ type MobileLinkProps = {
 	passDownHash?: string | null
 }
 
-export const MobileLink = ({ link, callback, passDownHash }: MobileLinkProps) => {
+export const MobileLink = ({
+	link,
+	callback,
+	passDownHash = 'heading'
+}: MobileLinkProps) => {
 	const pathname = usePathname()
 	const updatedPathname = `${pathname}#heading`
 
