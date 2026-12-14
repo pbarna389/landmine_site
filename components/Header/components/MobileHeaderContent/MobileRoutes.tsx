@@ -13,9 +13,7 @@ type MobileRoutesProps = {
 	passDownHash?: string | null
 }
 
-const initialState = [
-	[...NAV_ELEMENTS.filter((element) => element.enabled && element.navContentEnabled)]
-]
+const initialState = [[...NAV_ELEMENTS.filter((element) => element.enabled)]]
 
 export const MobileRoutes = ({ passDownHash }: MobileRoutesProps) => {
 	const [currentRoutes, setCurrentRoutes] = useState<NavItem[][]>(initialState)
