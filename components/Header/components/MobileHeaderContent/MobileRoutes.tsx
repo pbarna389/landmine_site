@@ -7,10 +7,9 @@ import { useSubNavbarHandlers, useSubNavbarState } from '../../context'
 
 type MobileRoutesProps = {
 	passDownHash?: string | null
-	recursionLayer?: number
 }
 
-export const MobileRoutes = ({ recursionLayer, passDownHash }: MobileRoutesProps) => {
+export const MobileRoutes = ({ passDownHash }: MobileRoutesProps) => {
 	const { handleOutsideClick } = useSubNavbarHandlers()
 	const { state } = useSubNavbarState()
 
@@ -23,8 +22,8 @@ export const MobileRoutes = ({ recursionLayer, passDownHash }: MobileRoutesProps
 
 	return currentSelectedRoute.map((link) => {
 		const parent =
-			state.selectedRoute && recursionLayer
-				? state.selectedRoute[recursionLayer - 1]
+			state.selectedRoute && state.selectedRoute.length - 1
+				? state.selectedRoute[state.selectedRoute.length - 1]
 				: { routeHref: '' }
 		const newHref = `${parent.routeHref}${link.href}#heading`
 
