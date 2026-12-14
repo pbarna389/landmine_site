@@ -15,7 +15,7 @@ export const MobileBackLink = () => {
 				className=" flex items-center justify-center p-1 w-full h-full text-center"
 				onClick={handleBackNavigation}
 			>
-				<Icons iconVars={'chevronLeft'} />
+				<Icons variants={'chevronLeft'} />
 			</button>
 		</li>
 	)

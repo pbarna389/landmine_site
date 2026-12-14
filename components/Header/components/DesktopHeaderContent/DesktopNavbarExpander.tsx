@@ -41,7 +41,7 @@ export const DesktopNavbarExpander = ({ link }: DesktopNavbarExpanderProps) => {
 				key={`navbar-desktop-link-${link.text}`}
 			>
 				{link.text}
-				<Icons iconVars={'chevronDown'} />
+				<Icons variants={'chevronDown'} />
 			</Link>
 			{state.isOpen && thisRouteCurrentlySelected && (
 				<>

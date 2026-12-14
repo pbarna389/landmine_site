@@ -16,7 +16,7 @@ import type { IconNames } from '@/types/types'
 //TODO: Icons refactoring: IconVariants should accept parameters and be able to customize the icons by the provided props
 
 type IconProps = {
-	iconVars: IconNames[] | IconNames
+	variants: IconNames[] | IconNames
 }
 
 const IconVariants: { [key in IconNames]: JSX.Element } = {
@@ -32,10 +32,10 @@ const IconVariants: { [key in IconNames]: JSX.Element } = {
 	chevronRight: <FaChevronRight key={'icon-fa-chevronRight'} color="#000" size={25} />
 }
 
-export const Icons = ({ iconVars }: IconProps) => {
-	if (Array.isArray(iconVars)) {
-		return iconVars.map((icon) => IconVariants[icon])
+export const Icons = ({ variants }: IconProps) => {
+	if (Array.isArray(variants)) {
+		return variants.map((icon) => IconVariants[icon])
 	}
 
-	return IconVariants[iconVars]
+	return IconVariants[variants]
 }

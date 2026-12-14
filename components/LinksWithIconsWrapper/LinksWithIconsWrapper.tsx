@@ -21,7 +21,7 @@ export const LinksWithIconsWrapper = ({
 		<IconContext value={{ size }}>
 			{links.map((icon) => (
 				<Link key={`navbar-desktop-icon-${icon.site}`} href={icon.href} target="_blank">
-					<Icons iconVars={icon.site} />
+					<Icons variants={icon.site} />
 				</Link>
 			))}
 		</IconContext>
