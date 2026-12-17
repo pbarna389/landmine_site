@@ -4,27 +4,36 @@ import Image from 'next/image'
 
 import Logo1 from '@/public/logo3.png'
 
+import { useResizedContentOffset } from '@/hooks/useResizedContentOffset'
+
 import { MobileIcons } from './MobileIcons'
 import { MobileRoutes } from './MobileRoutes'
 import { useSubNavbarState } from '../../context'
 
-type MobileNavbarProps = {
-	passDownHash?: string | null
-}
-
-export const MobileNavbarContent = ({ passDownHash }: MobileNavbarProps) => {
+export const MobileNavbarContent = () => {
 	const {
-		state: { isSidebarOpen }
+		state: { isSidebarOpen },
+		animationState: { status }
 	} = useSubNavbarState()
+
+	const {
+		ref,
+		contentHeight: { value }
+	} = useResizedContentOffset<HTMLUListElement>(true)
 
 	return (
 		<nav
 			aria-label="Fő navigáció - mobil"
-			className={`fixed z-2 flex flex-col overflow-y-auto overflow-x-hidden items-center border-l-2 border-r-2 border-t-0 border-b-0 border-white/98 top-8 bottom-0 right-0 bg-white/98 origin-right transition duration-300 opacity-97 *:brightness-115 ${isSidebarOpen ? 'scale-x-100' : 'scale-x-0'} `}
+			className={`fixed z-2 flex flex-col overflow-y-auto overflow-x-hidden min-h-0 items-center border-l-2 border-r-2 border-t-0 border-b-0 border-white/98 top-8 bottom-0 right-0 bg-white/98 origin-right transition duration-300 opacity-97 *:brightness-115 ${isSidebarOpen ? 'scale-x-100' : 'scale-x-0'}`}
 		>
-			<ul className="flex flex-col w-full justify-center items-center">
-				<MobileRoutes key={isSidebarOpen ? 'open' : 'closed'} passDownHash={passDownHash} />
-			</ul>
+			<div className="w-full duration-150 transition-[height]" style={{ height: value }}>
+				<ul
+					ref={ref}
+					className={`flex flex-col w-full justify-center items-center transition duration-250 ${status === 'enter' || status === 'change-out' ? 'opacity-0' : 'opacity-100'}`}
+				>
+					<MobileRoutes key={isSidebarOpen ? 'open' : 'closed'} />
+				</ul>
+			</div>
 			<Image
 				src={Logo1}
 				alt="logo"

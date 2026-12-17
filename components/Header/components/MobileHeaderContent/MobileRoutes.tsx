@@ -9,17 +9,17 @@ import { NAV_ELEMENTS } from '../../constants'
 import type { NavItem } from '../../constants/constants'
 import { useSubNavbarHandlers, useSubNavbarState } from '../../context'
 
-type MobileRoutesProps = {
-	passDownHash?: string | null
-}
-
 const initialState = [[...NAV_ELEMENTS.filter((element) => element.enabled)]]
 
-export const MobileRoutes = ({ passDownHash }: MobileRoutesProps) => {
+export const MobileRoutes = () => {
 	const [currentRoutes, setCurrentRoutes] = useState<NavItem[][]>(initialState)
 
 	const { handleOutsideClick, handleBackNavigation } = useSubNavbarHandlers()
 	const { state } = useSubNavbarState()
+
+	const updateRoutes = () => {
+		setCurrentRoutes((prev) => prev.slice(0, prev.length - 1))
+	}
 
 	const handleLinkClick = () => {
 		handleOutsideClick()
@@ -28,9 +28,7 @@ export const MobileRoutes = ({ passDownHash }: MobileRoutesProps) => {
 	}
 
 	const handleBackwardClick = () => {
-		setCurrentRoutes((prev) => prev.slice(0, prev.length - 1))
-
-		handleBackNavigation()
+		handleBackNavigation(updateRoutes)
 	}
 
 	return (
@@ -44,14 +42,10 @@ export const MobileRoutes = ({ passDownHash }: MobileRoutesProps) => {
 
 				return (
 					<li
-						className="relative w-full flex items-center justify-between bg-header-mobile-bg border border-header-mobile-border"
+						className={`relative w-full flex items-center justify-between bg-header-mobile-bg border border-header-mobile-border`}
 						key={`mobile-navbar-link-${updatedLink.text}`}
 					>
-						<MobileLink
-							link={updatedLink}
-							callback={handleLinkClick}
-							passDownHash={passDownHash}
-						/>
+						<MobileLink link={updatedLink} callback={handleLinkClick} />
 						{updatedLink.content &&
 							updatedLink.enabled === true &&
 							updatedLink.navContentEnabled === true && (

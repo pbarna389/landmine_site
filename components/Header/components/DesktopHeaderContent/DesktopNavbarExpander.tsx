@@ -19,7 +19,7 @@ type DesktopNavbarExpanderProps = {
 export const DesktopNavbarExpander = ({ link }: DesktopNavbarExpanderProps) => {
 	const pathname = usePathname()
 
-	const { handlePointerEnter, handleAnimationCloseTrigger } = useSubNavbarHandlers()
+	const { handleSubRouteEnter, handleAnimationCloseTrigger } = useSubNavbarHandlers()
 	const { state, animationState } = useSubNavbarState()
 
 	const isCurrentActive = pathname === link.href || pathname.startsWith(`${link.href}`)
@@ -34,8 +34,8 @@ export const DesktopNavbarExpander = ({ link }: DesktopNavbarExpanderProps) => {
 		<>
 			<Link
 				href={`${link.href}${createdHash ? `#${createdHash}` : ''}`}
-				onPointerEnter={() => handlePointerEnter(link.text, 0, 0, link.href)}
-				onFocus={() => handlePointerEnter(link.text, 0, 0, link.href)}
+				onPointerEnter={() => handleSubRouteEnter(link.text, 0, 0, link.href)}
+				onFocus={() => handleSubRouteEnter(link.text, 0, 0, link.href)}
 				onClick={handleAnimationCloseTrigger}
 				className={`relative z-3 font-montserrat uppercase border-none hover:bg-transparent flex items-center justify-center gap-0.5 p- text-[16.4px] font-bold tracking-[2px] h-full text-base transition-all duration-300 cursor-pointer hover:text-hover focus:text-hover after:absolute after:content-[''] after:w-full after:scale-x-0 after:origin-right after:h-0.5 after:bottom-0 after:left-0 after:transition-transform after:bg-hover hover:after:w-full hover:after:scale-x-100 hover:after:origin-left active:after:scale-x-100 active:after:w-full active:after:origin-left  ${thisRouteCurrentlySelected ? 'text-red-500 hover:text-red-700 focus:text-red-700 after:bg-red-700' : ''} ${isCurrentActive ? 'scale-105 text-hover after:scale-x-100' : ''}`}
 				key={`navbar-desktop-link-${link.text}`}

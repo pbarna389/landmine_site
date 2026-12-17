@@ -14,19 +14,20 @@ export const MobileSubRouteForward = ({
 	link: NavItem
 	setCurrentRoutes: React.Dispatch<React.SetStateAction<NavItem[][]>>
 }) => {
-	const { handlePointerEnter } = useSubNavbarHandlers()
+	const { handleSubRouteEnter } = useSubNavbarHandlers()
 
-	const handlePointerDown = () => {
-		handlePointerEnter(link.text, currentLength - 1, 0, `${link.href}`)
-
+	const handleClick = () => {
 		if (!link.content) return
 
-		setCurrentRoutes((prev) => [
-			...prev,
-			link.content!.filter(
-				(content) => content.enabled === true && content.navContentEnabled === true
-			)
-		])
+		const updateElement = () =>
+			setCurrentRoutes((prev) => [
+				...prev,
+				link.content!.filter(
+					(content) => content.enabled === true && content.navContentEnabled === true
+				)
+			])
+
+		handleSubRouteEnter(link.text, currentLength - 1, 0, `${link.href}`, updateElement)
 	}
 
 	return (
@@ -34,7 +35,7 @@ export const MobileSubRouteForward = ({
 			type="button"
 			aria-label="mobil szubkategória választó"
 			className="absolute right-0 p-2 h-full flex items-center"
-			onClick={handlePointerDown}
+			onClick={handleClick}
 		>
 			<Icons variants={'chevronRight'} />
 		</button>

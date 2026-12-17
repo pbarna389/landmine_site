@@ -8,7 +8,7 @@ import { ContentValueContext } from './ContentValueContext'
 import { HeightRefContext } from './HeightRefContext'
 
 export const HeightRefContextProvider = ({ children }: PropsWithChildren) => {
-	const { ref, contentHeight } = useResizedContentOffset(true)
+	const { ref, contentHeight } = useResizedContentOffset<HTMLDivElement>(true)
 
 	return (
 		<>
