@@ -104,8 +104,8 @@ export const SubNavbarContextProvider = ({ children }: PropsWithChildren) => {
 
 	const handleBackNavigation = useCallback(
 		(callback?: () => void) => {
-			if (state.selectedRoute?.length === 1) {
-				if (!callback) {
+			if (!callback) {
+				if (state.selectedRoute?.length === 1) {
 					setState((prev) => ({
 						...prev,
 						selectedRoute: null
@@ -114,6 +114,15 @@ export const SubNavbarContextProvider = ({ children }: PropsWithChildren) => {
 					return
 				}
 
+				setState((prev) => ({
+					...prev,
+					selectedRoute: newRoute ? newRoute : null
+				}))
+
+				return
+			}
+
+			if (state.selectedRoute?.length === 1) {
 				setAnimationState({
 					isAnimating: true,
 					status: 'enter'
@@ -140,15 +149,6 @@ export const SubNavbarContextProvider = ({ children }: PropsWithChildren) => {
 				return
 			}
 			const newRoute = state?.selectedRoute?.slice(0, -1)
-
-			if (!callback) {
-				setState((prev) => ({
-					...prev,
-					selectedRoute: newRoute ? newRoute : null
-				}))
-
-				return
-			}
 
 			setAnimationState({
 				isAnimating: true,
