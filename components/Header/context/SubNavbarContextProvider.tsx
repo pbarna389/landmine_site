@@ -29,16 +29,6 @@ export const SubNavbarContextProvider = ({ children }: PropsWithChildren) => {
 	const animationFadeInRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 	const animationFadeOutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
-	const handleOutsideClick = useCallback(() => {
-		setState({
-			isSidebarOpen: false,
-			isOpen: false,
-			selectedRoute: null
-		})
-	}, [])
-
-	const modifiedRef = useOutsideClick(handleOutsideClick, ref)
-
 	const clearTimeouts = () => {
 		if (animationFadeOutRef.current !== null) {
 			clearTimeout(animationFadeOutRef.current)
@@ -52,6 +42,23 @@ export const SubNavbarContextProvider = ({ children }: PropsWithChildren) => {
 			animationFadeInRef.current = null
 		}
 	}
+
+	const handleOutsideClick = useCallback(() => {
+		clearTimeouts()
+
+		setAnimationState({
+			isAnimating: false,
+			status: 'idle'
+		})
+
+		setState({
+			isSidebarOpen: false,
+			isOpen: false,
+			selectedRoute: null
+		})
+	}, [])
+
+	const modifiedRef = useOutsideClick(handleOutsideClick, ref)
 
 	const handleAnimationCloseTrigger = () => {
 		clearTimeouts()
@@ -104,51 +111,21 @@ export const SubNavbarContextProvider = ({ children }: PropsWithChildren) => {
 
 	const handleBackNavigation = useCallback(
 		(callback?: () => void) => {
+			clearTimeouts()
+
+			const newRoute =
+				state.selectedRoute && state.selectedRoute.length > 1
+					? state?.selectedRoute?.slice(0, -1)
+					: null
+
 			if (!callback) {
-				if (state.selectedRoute?.length === 1) {
-					setState((prev) => ({
-						...prev,
-						selectedRoute: null
-					}))
-
-					return
-				}
-
 				setState((prev) => ({
 					...prev,
-					selectedRoute: newRoute ? newRoute : null
+					selectedRoute: newRoute
 				}))
 
 				return
 			}
-
-			if (state.selectedRoute?.length === 1) {
-				setAnimationState({
-					isAnimating: true,
-					status: 'enter'
-				})
-
-				animationFadeInRef.current = setTimeout(() => {
-					if (callback) {
-						setState((prev) => ({
-							...prev,
-							selectedRoute: null
-						}))
-
-						callback()
-					}
-
-					setAnimationState({
-						isAnimating: false,
-						status: 'idle'
-					})
-
-					animationFadeInRef.current = null
-				}, 250)
-
-				return
-			}
-			const newRoute = state?.selectedRoute?.slice(0, -1)
 
 			setAnimationState({
 				isAnimating: true,
@@ -159,7 +136,7 @@ export const SubNavbarContextProvider = ({ children }: PropsWithChildren) => {
 				if (callback) {
 					setState((prev) => ({
 						...prev,
-						selectedRoute: newRoute ? newRoute : null
+						selectedRoute: newRoute
 					}))
 
 					callback()
