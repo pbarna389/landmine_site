@@ -25,7 +25,7 @@ export const DesktopRecursiveContent = ({
 
 	const parent = selectedRoute?.[recursionLayer - 1]
 
-	const { handlePointerEnter, handleAnimationCloseTrigger } = useSubNavbarHandlers()
+	const { handleSubRouteEnter, handleAnimationCloseTrigger } = useSubNavbarHandlers()
 
 	const shouldAnimate = recursionLayer >= (animationState.layer ?? 1)
 
@@ -47,9 +47,9 @@ export const DesktopRecursiveContent = ({
 					className="flex gap-2 flex-col"
 					aria-label={`navigációs al-link, szint: ${recursionLayer}, cél: ${subChild.text}`}
 					onPointerEnter={() =>
-						handlePointerEnter(subChild.text, recursionLayer, 0, subChild.href)
+						handleSubRouteEnter(subChild.text, recursionLayer, 0, subChild.href)
 					}
-					onFocus={() => handlePointerEnter(subChild.text, recursionLayer, 0, subChild.href)}
+					onFocus={() => handleSubRouteEnter(subChild.text, recursionLayer, 0, subChild.href)}
 					onClick={handleAnimationCloseTrigger}
 				>
 					<span>{subChild.text}</span>
@@ -92,9 +92,9 @@ export const DesktopRecursiveContent = ({
 							aria-label={`navigációs al-link, szint: ${recursionLayer}, cél: ${child.text}`}
 							key={`navbar-recursive-array-child-${child.text}`}
 							onPointerEnter={() =>
-								handlePointerEnter(child.text, recursionLayer, idx, child.href)
+								handleSubRouteEnter(child.text, recursionLayer, idx, child.href)
 							}
-							onFocus={() => handlePointerEnter(child.text, recursionLayer, idx, child.href)}
+							onFocus={() => handleSubRouteEnter(child.text, recursionLayer, idx, child.href)}
 							onClick={handleAnimationCloseTrigger}
 						>
 							<span>{child.text}</span>

@@ -14,7 +14,7 @@ export const MobileSubRouteForward = ({
 	link: NavItem
 	setCurrentRoutes: React.Dispatch<React.SetStateAction<NavItem[][]>>
 }) => {
-	const { handlePointerEnter } = useSubNavbarHandlers()
+	const { handleSubRouteEnter } = useSubNavbarHandlers()
 
 	const handleClick = () => {
 		if (!link.content) return
@@ -27,7 +27,7 @@ export const MobileSubRouteForward = ({
 				)
 			])
 
-		handlePointerEnter(link.text, currentLength - 1, 0, `${link.href}`, updateElement)
+		handleSubRouteEnter(link.text, currentLength - 1, 0, `${link.href}`, updateElement)
 	}
 
 	return (

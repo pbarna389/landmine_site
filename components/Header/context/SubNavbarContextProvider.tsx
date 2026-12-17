@@ -176,7 +176,7 @@ export const SubNavbarContextProvider = ({ children }: PropsWithChildren) => {
 		[state.selectedRoute]
 	)
 
-	const handlePointerEnter = useCallback(
+	const handleSubRouteEnter = useCallback(
 		(
 			route: string,
 			layer: number,
@@ -309,7 +309,7 @@ export const SubNavbarContextProvider = ({ children }: PropsWithChildren) => {
 					handleNavbarClick,
 					handleOutsideClick,
 					handleAnimationCloseTrigger,
-					handlePointerEnter,
+					handleSubRouteEnter,
 					handleSidebarState,
 					handleBackNavigation
 				}}
