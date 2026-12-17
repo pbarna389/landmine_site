@@ -9,9 +9,10 @@ const subNavbarHandlersInitialState = {
 		_route: string,
 		_layer: number,
 		_idx: number,
-		_addHref: string
+		_addHref: string,
+		_callback?: () => void
 	) => {},
-	handleBackNavigation: () => {}
+	handleBackNavigation: (_callback?: () => void) => {}
 }
 
 export const SubNavbarHandlersContext = createContext<

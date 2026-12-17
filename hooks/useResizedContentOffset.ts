@@ -1,9 +1,9 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 
-export const useResizedContentOffset = (isMounted: boolean) => {
+export const useResizedContentOffset = <T extends HTMLElement>(isMounted: boolean) => {
 	const [contentHeight, setContentHeight] = useState({ value: 0 })
 
-	const ref = useRef<HTMLDivElement | null>(null)
+	const ref = useRef<T | null>(null)
 
 	useLayoutEffect(() => {
 		const element = ref.current

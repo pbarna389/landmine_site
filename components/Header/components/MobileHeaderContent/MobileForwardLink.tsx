@@ -17,16 +17,17 @@ export const MobileSubRouteForward = ({
 	const { handlePointerEnter } = useSubNavbarHandlers()
 
 	const handleClick = () => {
-		handlePointerEnter(link.text, currentLength - 1, 0, `${link.href}`)
-
 		if (!link.content) return
 
-		setCurrentRoutes((prev) => [
-			...prev,
-			link.content!.filter(
-				(content) => content.enabled === true && content.navContentEnabled === true
-			)
-		])
+		const updateElement = () =>
+			setCurrentRoutes((prev) => [
+				...prev,
+				link.content!.filter(
+					(content) => content.enabled === true && content.navContentEnabled === true
+				)
+			])
+
+		handlePointerEnter(link.text, currentLength - 1, 0, `${link.href}`, updateElement)
 	}
 
 	return (
