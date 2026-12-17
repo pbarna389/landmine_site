@@ -16,13 +16,17 @@ const stateInitialValues: RouteState = {
 	selectedRoute: null
 }
 
+const animationStateInitialValues: AnimationState = {
+	isAnimating: false,
+	status: 'idle'
+}
+
 export const SubNavbarContextProvider = ({ children }: PropsWithChildren) => {
 	const [state, setState] = useState<RouteState>(stateInitialValues)
 
-	const [animationState, setAnimationState] = useState<AnimationState>({
-		isAnimating: false,
-		status: 'idle'
-	})
+	const [animationState, setAnimationState] = useState<AnimationState>(
+		animationStateInitialValues
+	)
 
 	const ref = useRef<HTMLDivElement | null>(null)
 
@@ -46,10 +50,7 @@ export const SubNavbarContextProvider = ({ children }: PropsWithChildren) => {
 	const handleOutsideClick = useCallback(() => {
 		clearTimeouts()
 
-		setAnimationState({
-			isAnimating: false,
-			status: 'idle'
-		})
+		setAnimationState(animationStateInitialValues)
 
 		setState({
 			isSidebarOpen: false,
@@ -71,16 +72,20 @@ export const SubNavbarContextProvider = ({ children }: PropsWithChildren) => {
 		animationFadeOutRef.current = setTimeout(() => {
 			animationFadeOutRef.current = null
 
-			setAnimationState({
-				isAnimating: false,
-				status: 'idle'
-			})
+			setAnimationState(animationStateInitialValues)
 
 			handleOutsideClick()
 		}, 200)
 	}
 
 	const handleSidebarState = useCallback(() => {
+		clearTimeouts()
+
+		setAnimationState({
+			isAnimating: false,
+			status: 'idle'
+		})
+
 		setState((prev) => ({
 			...prev,
 			selectedRoute: null,
@@ -142,10 +147,7 @@ export const SubNavbarContextProvider = ({ children }: PropsWithChildren) => {
 					callback()
 				}
 
-				setAnimationState({
-					isAnimating: false,
-					status: 'idle'
-				})
+				setAnimationState(animationStateInitialValues)
 
 				animationFadeInRef.current = null
 			}, 250)
@@ -164,10 +166,7 @@ export const SubNavbarContextProvider = ({ children }: PropsWithChildren) => {
 			clearTimeouts()
 
 			if (state.selectedRoute?.[layer]?.routeName === route) {
-				setAnimationState({
-					isAnimating: false,
-					status: 'idle'
-				})
+				setAnimationState(animationStateInitialValues)
 
 				return
 			}
@@ -189,10 +188,7 @@ export const SubNavbarContextProvider = ({ children }: PropsWithChildren) => {
 								callback()
 							}
 
-							setAnimationState({
-								isAnimating: false,
-								status: 'idle'
-							})
+							setAnimationState(animationStateInitialValues)
 
 							animationFadeInRef.current = null
 						},
@@ -218,10 +214,7 @@ export const SubNavbarContextProvider = ({ children }: PropsWithChildren) => {
 				}, 150)
 
 				animationFadeInRef.current = setTimeout(() => {
-					setAnimationState({
-						isAnimating: false,
-						status: 'idle'
-					})
+					setAnimationState(animationStateInitialValues)
 
 					animationFadeInRef.current = null
 				}, 300)
@@ -268,10 +261,7 @@ export const SubNavbarContextProvider = ({ children }: PropsWithChildren) => {
 			)
 
 			animationFadeInRef.current = setTimeout(() => {
-				setAnimationState({
-					isAnimating: false,
-					status: 'idle'
-				})
+				setAnimationState(animationStateInitialValues)
 
 				animationFadeInRef.current = null
 			}, 300)
