@@ -7,8 +7,9 @@ import { useSubNavbarHandlers, useSubNavbarRef, useSubNavbarState } from '../../
 
 export const MobileNavbar = () => {
 	const { state } = useSubNavbarState()
-	const { handleSidebarState } = useSubNavbarHandlers()
 	const { ref } = useSubNavbarRef()
+
+	const { handleSidebarState } = useSubNavbarHandlers()
 
 	useDisableScrolling(state.isSidebarOpen)
 

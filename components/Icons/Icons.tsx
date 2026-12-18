@@ -13,7 +13,7 @@ import { TbBrandYoutubeFilled } from 'react-icons/tb'
 
 import type { IconNames } from '@/types/types'
 
-//TODO: Icons refactoring: IconVariants should accept parameters and be able to customize the icons by the provided props
+// TODO: URGENT - UPDATE THE ICONS COMPONENT TO BE ABLE TO ACCEPT COLORS/SIZES
 
 type IconProps = {
 	variants: IconNames[] | IconNames
@@ -29,7 +29,7 @@ const IconVariants: { [key in IconNames]: JSX.Element } = {
 	home: <FaHome key={'icon-fa-home'} color="#000" size={25} />,
 	chevronLeft: <FaChevronLeft key={'icon-fa-chevronLeft'} size={25} />,
 	chevronDown: <FaChevronDown key={'icon-fa-chevronDown'} size={15} />,
-	chevronRight: <FaChevronRight key={'icon-fa-chevronRight'} color="#000" size={25} />
+	chevronRight: <FaChevronRight key={'icon-fa-chevronRight'} color="#FFF" size={25} />
 }
 
 export const Icons = ({ variants }: IconProps) => {

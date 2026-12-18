@@ -24,23 +24,28 @@ export const MobileNavbarContent = () => {
 	return (
 		<nav
 			aria-label="Fő navigáció - mobil"
-			className={`fixed z-2 flex flex-col overflow-y-auto overflow-x-hidden min-h-0 items-center border-l-2 border-r-2 border-t-0 border-b-0 border-white/98 top-8 bottom-0 right-0 bg-white/98 origin-right transition duration-300 opacity-97 *:brightness-115 ${isSidebarOpen ? 'scale-x-100' : 'scale-x-0'}`}
+			className={`fixed z-2 flex flex-col overflow-y-auto overflow-x-hidden min-h-0 items-center border-l-2 border-t-0 border-b border-hero-highlight/40 top-8 bottom-0 right-0 bg-black/80 backdrop-blur-sm backdrop-black/25 origin-right transition duration-300 opacity-97 *:brightness-115 ${isSidebarOpen ? 'scale-x-100' : 'scale-x-0'}`}
 		>
-			<div className="w-full duration-150 transition-[height]" style={{ height: value }}>
+			<div
+				className="w-full duration-150 transition-[height,width]"
+				style={{ height: value }}
+			>
 				<ul
 					ref={ref}
-					className={`flex flex-col w-full justify-center items-center transition duration-250 ${status === 'enter' || status === 'change-out' ? 'opacity-0' : 'opacity-100'}`}
+					className={`flex flex-col w-full font-montserrat tracking-[1.8px] transition duration-250 ${status === 'enter' || status === 'change-out' ? 'opacity-0' : 'opacity-100'}`}
 				>
 					<MobileRoutes key={isSidebarOpen ? 'open' : 'closed'} />
 				</ul>
 			</div>
-			<Image
-				src={Logo1}
-				alt="logo"
-				className="object-contain w-75 p-10"
-				loading="eager"
-				preload
-			/>
+			<div>
+				<Image
+					src={Logo1}
+					alt="logo"
+					className="object-contain w-75 p-10"
+					loading="eager"
+					preload
+				/>
+			</div>
 			<div className="flex flex-col w-full justify-center items-center ">
 				<MobileIcons />
 			</div>

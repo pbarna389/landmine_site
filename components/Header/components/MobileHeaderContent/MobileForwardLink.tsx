@@ -1,5 +1,7 @@
 'use client'
 
+import { usePathname } from 'next/navigation'
+
 import { Icons } from '@/components/Icons'
 
 import type { NavItem } from '../../constants/constants'
@@ -7,14 +9,22 @@ import { useSubNavbarHandlers } from '../../context'
 
 export const MobileSubRouteForward = ({
 	link,
+	fullPath,
 	currentLength,
 	setCurrentRoutes
 }: {
 	currentLength: number
+	fullPath: string
 	link: NavItem
 	setCurrentRoutes: React.Dispatch<React.SetStateAction<NavItem[][]>>
 }) => {
 	const { handleSubRouteEnter } = useSubNavbarHandlers()
+
+	const pathname = usePathname()
+	const updatedPathname = `${pathname}#heading`
+
+	const isCurrentActive =
+		updatedPathname === fullPath || updatedPathname.startsWith(`${fullPath}`)
 
 	const handleClick = () => {
 		if (!link.content) return
@@ -34,7 +44,7 @@ export const MobileSubRouteForward = ({
 		<button
 			type="button"
 			aria-label="mobil szubkategória választó"
-			className="absolute right-0 p-2 h-full flex items-center"
+			className={`h-full flex items-center ${isCurrentActive ? '*:fill-hover' : ''}`}
 			onClick={handleClick}
 		>
 			<Icons variants={'chevronRight'} />
