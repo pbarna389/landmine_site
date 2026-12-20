@@ -1,8 +1,11 @@
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
 
 import { IconContext } from 'react-icons'
+
+import Logo1 from '@/public/logo3.png'
 
 import { Contact, FooterHeading, FooterSection } from './components'
 import { FOOTER_CONTENT } from './constants/constants'
@@ -49,18 +52,27 @@ export default function Footer() {
 			</FooterSection>
 			<FooterSection>
 				<FooterHeading>{info.content.title}</FooterHeading>
-				<div className="flex flex-col gap-10 justify-center items-center lg:flex-col-reverse lg:items-start lg:gap-5">
-					<Link
-						className="capitalize underline font-bold lg:text-[15px]"
-						href={info.content.link.href ? info.content.link.href : ''}
-						target="_blank"
-					>
-						{info.content.link.text}
-					</Link>
-					<div className="text-main leading-5.5 font-normal *:lg:mr-1 *:mr-4">
-						<span>{info.content.text[0]}</span>
-						<span>{info.content.emoticon}</span>
-						<span>{info.content.text[1]}</span>
+				<div className="flex flex-col gap-10 justify-center items-center lg:items-start lg:gap-5">
+					<Image
+						src={Logo1}
+						alt="logo"
+						className="object-contain w-3/4 min-w-[25vw] max-w-[75vw] sm:max-w-[65vw] md:max-w-[60vw] lg:min-w-[15vw] lg:max-w-[20vw] xl:min-w-[10vw] xl:max-w-[15vw]"
+						loading="eager"
+						preload
+					/>
+					<div className="space-y-2.5 w-full relative after:absolute after:h-0.5 mt-2.5 after:bg-white/20 after:w-full after:left-0 after:-top-3 after:rounded-sm">
+						<div className="text-main leading-5.5 font-normal font-raleway *:lg:mr-1 *:mr-4">
+							<span>{info.content.text[0]}</span>
+							<span>{info.content.emoticon}</span>
+							<span>{info.content.text[1]}</span>
+						</div>
+						<Link
+							className="capitalize underline text-hover font-bold lg:text-[15px]"
+							href={info.content.link.href ? info.content.link.href : ''}
+							target="_blank"
+						>
+							{info.content.link.text}
+						</Link>
 					</div>
 				</div>
 			</FooterSection>

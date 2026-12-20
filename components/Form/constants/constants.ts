@@ -17,7 +17,7 @@ export const CLASS_VARIANTS: {
 	},
 	'contact-form': {
 		inputClasses:
-			'text-raleway p-3 bg-white/95 w-full font-normal text-start resize-none transition-all duration-300 text-[#171717] invalid:outline-red-700 invalid:text-red-700 group-[input] group-hover:scale-101 group-focus:scale-101 group-active:scale-y-101 invalid:placeholder:text-black/50 placeholder:text-start sm:text-start',
+			'text-raleway p-3 rounded-xs bg-white/95 w-full font-normal text-start resize-none transition-all duration-300 text-[#171717] invalid:outline-red-700 invalid:text-red-700 group-[input] group-hover:scale-101 group-focus:scale-101 group-active:scale-y-101 invalid:placeholder:text-black/50 placeholder:text-start sm:text-start',
 		labelClasses:
 			'relative w-full font-montserrat font-bold uppercase text-hover text-left',
 		spanClasses: ''
@@ -42,8 +42,8 @@ export const STATUS_CLASS_VARIANTS: {
 	},
 	'contact-form': {
 		inputClasses: {
-			error: 'outline outline-red-500 text-red-500 placeholder:text-red-500 font-normal',
-			success: 'outline-emerald-600'
+			error: 'outline-2 outline-red-500 text-red-500 placeholder:text-red-500 font-normal',
+			success: 'outline-2 outline-emerald-600 text-emerald-600'
 		},
 		spanClasses: {
 			error: 'text-red-500',

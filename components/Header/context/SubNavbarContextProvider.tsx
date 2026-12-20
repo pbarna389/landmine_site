@@ -48,6 +48,8 @@ export const SubNavbarContextProvider = ({ children }: PropsWithChildren) => {
 	}
 
 	const handleOutsideClick = useCallback(() => {
+		if (!state.isSidebarOpen) return
+
 		clearTimeouts()
 
 		setAnimationState(animationStateInitialValues)
@@ -57,7 +59,7 @@ export const SubNavbarContextProvider = ({ children }: PropsWithChildren) => {
 			isOpen: false,
 			selectedRoute: null
 		})
-	}, [])
+	}, [state.isSidebarOpen])
 
 	const modifiedRef = useOutsideClick(handleOutsideClick, ref)
 
