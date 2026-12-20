@@ -46,7 +46,7 @@ export const MobileNavbarContent = () => {
 					loading="eager"
 					preload
 				/>
-				<Separator />
+				<Separator type="navbar-mobile" />
 			</div>
 			<div className="flex flex-col w-full justify-center items-center ">
 				<MobileIcons />

@@ -9,17 +9,24 @@ import type { ActionStateType } from '@/types'
 
 import { emailAction } from './actions/actions'
 import { CONTACT_FORM_SCHEMA } from './schema/schema'
-import { Form } from '../Form'
+import { Form } from '../../../Form'
+import { FooterHeading } from '../FooterHeading'
 
 const initialState: ActionStateType = { status: 'idle' }
 
-export default function Contact() {
+type ContactProps = {
+	title: string
+}
+
+export function Contact({ title }: ContactProps) {
 	return (
-		<section
+		<div
 			id="message"
-			className="w-full min-h-1/4 bg-zinc-50 p-8 text-black text-center space-y-15 sm:space-y-7.5 shadow-2xl"
+			className="w-full text-center mb-0 space-y-7.5 p-5 bg-black/35 border border-hover/40 border-t-4 border-t-hover rounded-xs sm:p-6"
 		>
-			<h2 className="capitalize text-xl">Kapcsolat</h2>
+			<FooterHeading className="font-montserrat text-white tracking-[2px]">
+				{title}
+			</FooterHeading>
 			<Form
 				defaultValues={CONTACT_FORM_DEFAULT_VALUES}
 				inputs={CONTACT_FORM_INPUTS}
@@ -27,7 +34,8 @@ export default function Contact() {
 				messageTexts={CONTACT_FORM_TEXT_CONTENT}
 				action={emailAction}
 				initialState={initialState}
+				variant="contact-form"
 			/>
-		</section>
+		</div>
 	)
 }
