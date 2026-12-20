@@ -25,10 +25,14 @@ export const MobileLink = ({
 	return (
 		<Link
 			href={`${link.href}${passDownHash ? `#${passDownHash}` : ''}`}
-			className={`top-0 w-full font-raleway p-1 pl-0 pr-0  text-black capitalize cursor-pointer text-center transition-all duration-50 active:scale-105 ${isCurrentActive ? 'scale-115 brightness-115' : ''}`}
+			className={`w-full justify-start px-4 py-3 uppercase font-bold  cursor-pointer transition-all duration-50 ${isCurrentActive ? 'text-hover' : 'text-white/90'}`}
 			onClick={callback}
 		>
-			{link.text}
+			<span
+				className={`relative ${isCurrentActive ? 'after:absolute after:h-0.75 rounded-sm after:-bottom-1.5 after:left-0 after:w-full after:bg-hover' : ''}`}
+			>
+				{link.text}
+			</span>
 		</Link>
 	)
 }

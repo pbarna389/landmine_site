@@ -42,7 +42,7 @@ export const MobileRoutes = () => {
 
 				return (
 					<li
-						className={`relative w-full flex items-center justify-between bg-header-mobile-bg border border-header-mobile-border`}
+						className={`relative w-full flex items-center gap-3 justify-between px-5 py-1 last:border-b border-t border-white/25`}
 						key={`mobile-navbar-link-${updatedLink.text}`}
 					>
 						<MobileLink link={updatedLink} callback={handleLinkClick} />
@@ -50,6 +50,7 @@ export const MobileRoutes = () => {
 							updatedLink.enabled === true &&
 							updatedLink.navContentEnabled === true && (
 								<MobileSubRouteForward
+									fullPath={updatedLink.href}
 									link={link}
 									currentLength={currentRoutes.length}
 									setCurrentRoutes={setCurrentRoutes}
