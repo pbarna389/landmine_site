@@ -84,7 +84,6 @@ export default function RootLayout({
 				<Hero />
 				<Breadcrumbs />
 				<CacheContextProvider>{children}</CacheContextProvider>
-				<Contact />
 				<NavigatorBtn />
 				<Footer />
 			</body>

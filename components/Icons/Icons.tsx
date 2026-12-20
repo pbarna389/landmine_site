@@ -22,8 +22,8 @@ type IconProps = {
 const IconVariants: { [key in IconNames]: JSX.Element } = {
 	facebook: <RiFacebookBoxFill key={'icon-ri-youtube-icon'} color="#1150B6" />,
 	youtube: <TbBrandYoutubeFilled key={'icon-tb-facebook-icon'} color="#CF1111" />,
-	message: <FaTelegramPlane key={'icon-fa-message-icon'} color="#000" />,
-	telephone: <FaPhoneSquareAlt key={'icon-fa-telephone-icon'} color="#000" />,
+	message: <FaTelegramPlane key={'icon-fa-message-icon'} color="#FFF" />,
+	telephone: <FaPhoneSquareAlt key={'icon-fa-telephone-icon'} color="#FFF" />,
 	tiktok: <AiFillTikTok key={'icon-ai-tiktok-icon'} color="#000" />,
 	arrowUp: <FaArrowUp key={'icon-fa-arrow-up'} color="#FFF" />,
 	home: <FaHome key={'icon-fa-home'} color="#000" size={25} />,
