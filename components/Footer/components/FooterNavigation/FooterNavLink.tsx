@@ -7,12 +7,12 @@ import { Icons } from '@/components'
 import { ENABLED_NAVIGATION_POINTS } from '@/components/Header/constants/constants'
 import { NAVIGATION_HEADING_ID_REFERENCE } from '@/constants/constants'
 
-type DesktopLinkProps = {
+type FooterNavLinkProps = {
 	link: { href: string; text: string }
 	showIcon?: boolean
 }
 
-export const FooterNavLink = ({ link, showIcon = false }: DesktopLinkProps) => {
+export const FooterNavLink = ({ link, showIcon = false }: FooterNavLinkProps) => {
 	const pathname = usePathname()
 
 	const isCurrentActive = pathname === link.href || pathname.startsWith(`${link.href}`)

@@ -17,7 +17,10 @@ export const FooterNavigation = () => {
 	)
 
 	return (
-		<nav className="grid grid-cols-2 w-full gap-x-4 gap-y-4">
+		<nav
+			aria-label="lábléc navigációs menü"
+			className="grid grid-cols-2 w-full gap-x-4 gap-y-4"
+		>
 			{enabledNavigationElements.map((navPoint) => (
 				<FooterNavLink
 					key={`footer-navbar-${navPoint.text}-${navPoint.href}`}
