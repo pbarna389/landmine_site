@@ -4,22 +4,19 @@ import Link from 'next/link'
 
 import { IconContext } from 'react-icons'
 
+import { FooterHeading, FooterSection } from './components'
 import { FOOTER_CONTENT } from './constants/constants'
 import type { IconNames } from '@/types'
 
 import { Icons } from '../Icons/Icons'
-import { Separator } from '../Separator'
 
 export default function Footer() {
 	const { media, contact, info } = FOOTER_CONTENT
 
 	return (
-		<footer className="flex flex-col items-center p-6 pl-12 pr-12 border-t-2 border-hover  justify-between w-full bg-[#333333]/80 backdrop-blur-sm text-white/90 font-raleway space-y-10 xl:flex-row xl:items-start xl:gap-14 xl:p-12 xl:pl-14 xl:pr-14">
-			<div className="basis-3/11 w-full text-center space-y-10 h-full lg:text-left lg:space-y-7.5 lg:pt-5">
-				<h3 className="relative w-full text-[22px] tracking-[2px] font-montserrat uppercase font-bold text-hover">
-					{media.content.title}
-					<Separator type="underline" />
-				</h3>
+		<footer className="flex flex-col items-center p-12 pl-6 pr-6 border-t-2 border-hover justify-between w-full bg-[#333333]/80 backdrop-blur-sm text-white/90 font-raleway space-y-10 lg:flex-row lg:items-start lg:gap-14 lg:p-14 lg:pl-12 xl:pr-12">
+			<FooterSection>
+				<FooterHeading>{media.content.title}</FooterHeading>
 				<div className="space-y-5 text-main font-normal">
 					{media.content.text.map((text) => (
 						<p className="leading-5.5" key={`footer-media-text-${text}`}>
@@ -30,7 +27,7 @@ export default function Footer() {
 				<div className="flex gap-2.5 justify-start items-center">
 					{media.content.links.map((link) => (
 						<Link
-							className="w-8 h-8 transition flex items-center justify-center duration-300 hover:brightness-105 hover:scale-105	active:brightness-105 active:scale-105 focus:brightness-150 focus:scale-105 focus-within:brightness-105 focus-within:scale-105"
+							className="w-8 h-8 transition flex items-center justify-center duration-300 hover:brightness-105 hover:scale-105 active:brightness-105 active:scale-105 focus:brightness-150 focus:scale-105 focus-within:brightness-105 focus-within:scale-105"
 							key={`footer-link-${link.site}`}
 							href={link.href}
 							target="_blank"
@@ -43,19 +40,13 @@ export default function Footer() {
 						</Link>
 					))}
 				</div>
-			</div>
-			<div className="basis-3/11 w-full text-center space-y-10 h-full lg:text-left lg:space-y-7.5 lg:pt-5">
-				<h3 className="relative w-full text-[22px] tracking-[2px] uppercase font-bold text-hover">
-					{contact.content.title}
-					<Separator type="underline" />
-				</h3>
+			</FooterSection>
+			<FooterSection type="form">
+				<FooterHeading>{contact.content.title}</FooterHeading>
 				<h2 className="text-3xl font-bold">FORM WILL BE HERE</h2>
-			</div>
-			<div className="basis-3/11 w-full text-center space-y-10 h-full lg:text-left lg:space-y-7.5 lg:pt-5">
-				<h3 className="relative w-full text-[22px] tracking-[2px] uppercase font-bold text-hover">
-					<Separator type="underline" />
-					{info.content.title}
-				</h3>
+			</FooterSection>
+			<FooterSection>
+				<FooterHeading>{info.content.title}</FooterHeading>
 				<div className="flex flex-col gap-10 justify-center items-center lg:flex-col-reverse lg:items-start lg:gap-5">
 					<Link
 						className="capitalize underline font-bold lg:text-[15px]"
@@ -70,7 +61,7 @@ export default function Footer() {
 						<span>{info.content.text[1]}</span>
 					</div>
 				</div>
-			</div>
+			</FooterSection>
 		</footer>
 	)
 }
