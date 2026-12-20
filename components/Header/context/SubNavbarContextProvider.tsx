@@ -74,9 +74,7 @@ export const SubNavbarContextProvider = ({ children }: PropsWithChildren) => {
 		animationFadeOutRef.current = setTimeout(() => {
 			animationFadeOutRef.current = null
 
-			setAnimationState(animationStateInitialValues)
-
-			handleOutsideClick()
+			setState(stateInitialValues)
 		}, 200)
 	}
 
