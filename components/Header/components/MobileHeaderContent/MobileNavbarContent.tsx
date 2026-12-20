@@ -4,6 +4,7 @@ import Image from 'next/image'
 
 import Logo1 from '@/public/logo3.png'
 
+import { Separator } from '@/components/Separator'
 import { useResizedContentOffset } from '@/hooks/useResizedContentOffset'
 
 import { MobileIcons } from './MobileIcons'
@@ -37,7 +38,7 @@ export const MobileNavbarContent = () => {
 					<MobileRoutes key={isSidebarOpen ? 'open' : 'closed'} />
 				</ul>
 			</div>
-			<div>
+			<div className="flex flex-col items-center m-2 ml-0 mr-0 p-2 pl-0 pr-0">
 				<Image
 					src={Logo1}
 					alt="logo"
@@ -45,6 +46,7 @@ export const MobileNavbarContent = () => {
 					loading="eager"
 					preload
 				/>
+				<Separator />
 			</div>
 			<div className="flex flex-col w-full justify-center items-center ">
 				<MobileIcons />
