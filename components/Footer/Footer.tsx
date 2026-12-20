@@ -4,17 +4,18 @@ import Link from 'next/link'
 
 import { IconContext } from 'react-icons'
 
-import { FooterHeading, FooterSection } from './components'
+import { Contact, FooterHeading, FooterSection } from './components'
 import { FOOTER_CONTENT } from './constants/constants'
 import type { IconNames } from '@/types'
 
 import { Icons } from '../Icons/Icons'
+import { Separator } from '../Separator'
 
 export default function Footer() {
 	const { media, contact, info } = FOOTER_CONTENT
 
 	return (
-		<footer className="flex flex-col items-center p-12 pl-6 pr-6 border-t-2 border-hover justify-between w-full bg-[#333333]/80 backdrop-blur-sm text-white/90 font-raleway space-y-10 lg:flex-row lg:items-start lg:gap-14 lg:p-14 lg:pl-12 xl:pr-12">
+		<footer className="flex flex-col items-center p-12 pl-6 pr-6 border-t-2 justify-center border-hover w-full bg-[#333333]/80 backdrop-blur-sm text-white/90 font-raleway space-y-10 lg:flex-row lg:items-start lg:gap-14 lg:p-14 lg:pl-12 lg:pr-12">
 			<FooterSection>
 				<FooterHeading>{media.content.title}</FooterHeading>
 				<div className="space-y-5 text-main font-normal">
@@ -40,10 +41,11 @@ export default function Footer() {
 						</Link>
 					))}
 				</div>
+				<Separator type="vertical" />
 			</FooterSection>
 			<FooterSection type="form">
-				<FooterHeading>{contact.content.title}</FooterHeading>
-				<h2 className="text-3xl font-bold">FORM WILL BE HERE</h2>
+				<Contact title={contact.content.title} />
+				<Separator type="vertical" />
 			</FooterSection>
 			<FooterSection>
 				<FooterHeading>{info.content.title}</FooterHeading>

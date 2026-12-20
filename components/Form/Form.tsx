@@ -8,9 +8,11 @@ import { zodResolver } from '@hookform/resolvers/zod'
 
 import type { ZodType } from 'zod'
 
+import { BUTTON_CLASS_VARIANTS, FORM_CLASS_VARIANTS } from './constants/constants'
 import type { ActionStateType, InputKeysType } from '@/types'
 
 import { InputFactory } from './InputFactory'
+import type { FormVariants } from './type'
 
 //TODO: update the status update presentation
 //TODO: implement rate limiting
@@ -22,6 +24,7 @@ type FormProps<T extends FieldValues, State extends ActionStateType> = {
 	inputs: { label: string; name: Path<T>; placeholder: string; type: InputKeysType }[]
 	messageTexts: { error: string; submit: string; success: string }
 	schema: ZodType<T, T>
+	variant?: FormVariants
 }
 
 export const Form = <T extends FieldValues, State extends ActionStateType>({
@@ -30,7 +33,8 @@ export const Form = <T extends FieldValues, State extends ActionStateType>({
 	schema,
 	initialState,
 	messageTexts,
-	action
+	action,
+	variant = 'default'
 }: FormProps<T, State>) => {
 	const [state, submitAction, isPending] = useActionState<State, T>(action, initialState)
 
@@ -52,7 +56,7 @@ export const Form = <T extends FieldValues, State extends ActionStateType>({
 
 	return (
 		<form
-			className="relative flex flex-col items-center justify-center gap-25 sm:gap-10 w-full"
+			className={`${FORM_CLASS_VARIANTS[variant]}`}
 			onSubmit={onSubmit}
 			autoComplete="off"
 		>
@@ -68,11 +72,12 @@ export const Form = <T extends FieldValues, State extends ActionStateType>({
 						isValid={formState.isValid}
 						register={register}
 						error={error}
+						variant={variant}
 					/>
 				)
 			})}
 			<button
-				className="border-3 outline-black rounded-md  w-full min-w-1/2 max-w-3/4 sm:min-w-1/4 lg:max-w-[4/5]  p-5 pt-2.5 pb-2.5 cursor-pointer transition-all hover:scale-105 opacity-100 focus:scale-105 lg:hover:scale-105 lg:focus:scale-110 disabled:cursor-not-allowed disabled:opacity-50 hover:disabled:scale-100"
+				className={`${BUTTON_CLASS_VARIANTS[variant]}`}
 				disabled={isPending || !formState.isValid}
 				type="submit"
 			>

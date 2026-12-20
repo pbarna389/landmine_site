@@ -5,7 +5,7 @@ type FooterSectionProps = React.PropsWithChildren & {
 export const FooterSection = ({ children, type }: FooterSectionProps) => {
 	return (
 		<section
-			className={`basis-3/11 flex flex-col items-center w-full text-center space-y-10 h-full lg:block lg:text-left lg:space-y-7.5 lg:pt-5 ${type === 'form' ? 'order-first lg:order-0' : ''}`}
+			className={`basis-3/11 relative flex flex-col items-center w-full text-center space-y-10 lg:min-h-170 lg:block lg:text-left lg:space-y-7.5 lg:pt-5 ${type === 'form' ? 'order-first lg:order-0' : ''}`}
 		>
 			{children}
 		</section>
