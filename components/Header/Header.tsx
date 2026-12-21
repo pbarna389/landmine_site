@@ -6,7 +6,7 @@ export default function Header() {
 			<div
 				role="img"
 				aria-label="Landmine Gitároktatás"
-				className="w-28 aspect-500/157 mask-[url(/logo2.svg)] mask-contain mask-center mask-no-repeat bg-hover block object-contain select-none xl:w-50 xl:pt-1 xl:mb-1"
+				className="w-28 aspect-500/157 mask-[url(/logo2.svg)] mask-contain mask-center mask-no-repeat bg-hover block select-none xl:w-50 xl:pt-1 xl:mb-1"
 			/>
 			<MobileHeaderContent />
 			<DesktopHeaderContent />

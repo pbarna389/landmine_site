@@ -1,9 +1,5 @@
 'use client'
 
-import Image from 'next/image'
-
-import Logo1 from '@/public/logo3.png'
-
 import { Separator } from '@/components/Separator'
 import { useResizedContentOffset } from '@/hooks/useResizedContentOffset'
 
@@ -42,7 +38,7 @@ export const MobileNavbarContent = () => {
 				<div
 					role="img"
 					aria-label="Landmine Gitároktatás"
-					className="min-w-50 max-w-55 aspect-500/157 mask-[url(/logo3.svg)] mask-contain mask-center mask-no-repeat py-5 bg-hover block object-contain select-none xl:w-50 xl:pt-1 xl:mb-1"
+					className="min-w-50 max-w-55 aspect-500/157 mask-[url(/logo3.svg)] mask-contain mask-center mask-no-repeat py-5 bg-hover block select-none xl:w-50 xl:pt-1 xl:mb-1"
 				/>
 				<Separator type="navbar-mobile" />
 			</div>
