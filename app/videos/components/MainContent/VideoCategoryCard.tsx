@@ -31,7 +31,7 @@ export const VideoCategoryCard = ({ card, idx }: VideoCategoryCardProps) => {
 						text={card.title}
 						className="w-full capitalize sm:capitalize after:absolute after:-bottom-5 after:bg-section-heading-highlight lg:text-nowrap lg:after:left-1/2 lg:after:transform lg:after:-translate-x-1/2"
 					/>
-					<p className="text-[15px]">{card.text}</p>
+					<p className="articles-post-text">{card.text}</p>
 				</div>
 			</Link>
 		</Card>

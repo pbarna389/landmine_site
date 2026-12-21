@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 
 import { CategoryLink } from './components'
+import { RecursiveContent } from '@/components'
 import {
 	NAVIGATION_HEADING_ID_REFERENCE,
 	NAVIGATION_NAVBAR_ID_REFERENCE
@@ -37,9 +38,9 @@ export default async function VideoCategoryLayout({
 				>
 					{text}
 				</h2>
-				<h3 className="font-light videos-category-main-text whitespace-pre-line">
-					{subText}
-				</h3>
+				<div className="font-light videos-category-main-text whitespace-pre-line">
+					<RecursiveContent level={0} data={subText.content} />
+				</div>
 			</div>
 			<nav
 				id={NAVIGATION_NAVBAR_ID_REFERENCE}
