@@ -8,7 +8,7 @@ type SeparatorTypes = SeparatorProps['type']
 
 const SeparatorDivClassNames: { [key in SeparatorTypes]: string } = {
 	'navbar-mobile':
-		'relative w-full h-fit flex justify-center before:absolute before:z-1 before:bg-white/25 before:-translate-y-1/2 before:h-0.5 before:w-3/8 before:rounded-sm before:top-1/2 before:left-4 after:absolute after:z-1 after:bg-white/25 after:-translate-y-1/2 after:h-0.5 after:w-3/8 after:rounded-sm after:top-1/2 after:right-4',
+		'relative w-full h-fit flex justify-center before:absolute before:z-1 before:bg-white/25 before:-translate-y-1/2 before:h-0.5 before:w-13/32 before:rounded-sm before:top-1/2 before:left-2 after:absolute after:z-1 after:bg-white/25 after:-translate-y-1/2 after:h-0.5 after:w-13/32 after:rounded-sm after:top-1/2 after:right-2',
 	underline:
 		'hidden lg:h-fit lg:flex lg:items-center lg:justify-start lg:gap-2.5 lg:mt-2.5',
 	vertical:

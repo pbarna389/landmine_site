@@ -38,13 +38,11 @@ export const MobileNavbarContent = () => {
 					<MobileRoutes key={isSidebarOpen ? 'open' : 'closed'} />
 				</ul>
 			</div>
-			<div className="flex flex-col items-center m-2 ml-0 mr-0 p-2 pl-0 pr-0">
-				<Image
-					src={Logo1}
-					alt="logo"
-					className="object-contain w-75 p-10"
-					loading="eager"
-					preload
+			<div className="flex flex-col items-center gap-2.5 m-2 ml-0 mr-0 p-2 pl-8 pr-8">
+				<div
+					role="img"
+					aria-label="Landmine Gitároktatás"
+					className="min-w-50 max-w-55 aspect-500/157 mask-[url(/logo3.svg)] mask-contain mask-center mask-no-repeat py-5 bg-hover block object-contain select-none xl:w-50 xl:pt-1 xl:mb-1"
 				/>
 				<Separator type="navbar-mobile" />
 			</div>

@@ -1,11 +1,8 @@
 'use client'
 
-import Image from 'next/image'
 import Link from 'next/link'
 
 import { IconContext } from 'react-icons'
-
-import Logo1 from '@/public/logo3.png'
 
 import { Contact, FooterHeading, FooterNavigation, FooterSection } from './components'
 import { FOOTER_CONTENT } from './constants/constants'
@@ -52,13 +49,11 @@ export default function Footer() {
 			</FooterSection>
 			<FooterSection>
 				<FooterHeading>{info.content.title}</FooterHeading>
-				<div className="flex flex-col gap-10 w-3/4 justify-center items-center lg:items-start lg:gap-10">
-					<Image
-						src={Logo1}
-						alt="logo"
-						className="object-contain w-3/4 min-w-[40vw] max-w-[65vw] sm:max-w-[35vw] md:max-w-[30vw] lg:min-w-[15vw] lg:max-w-[20vw] xl:min-w-[10vw] xl:max-w-[15vw]"
-						loading="eager"
-						preload
+				<div className="flex flex-col gap-10 md:w-1/2 lg:w-full justify-center items-center lg:items-start lg:gap-10">
+					<div
+						role="img"
+						aria-label="Landmine Gitároktatás"
+						className="w-full min-w-50 max-w-90 lg:min-w-55 lg:max-w-80 h-full aspect-500/157 mask-[url(/logo4.svg)] mask-contain mask-center mask-no-repeat bg-hover block select-none xl:pt-1 xl:mb-1"
 					/>
 					<FooterNavigation />
 					<div className="space-y-2.5 w-full relative after:absolute after:h-0.5 mt-2.5 after:bg-white/20 after:w-full after:left-0 after:-top-5.5 after:rounded-sm">
