@@ -30,14 +30,17 @@ export type HeightValuesType =
 	| `h-[${number extends number ? number : never}%] lg:h-[${number extends number ? number : never}%]`
 	| `h-[calc(${number extends number ? number : never}${'vh'}*${number extends number ? number : never}.${number extends number ? number : never})] lg:h-[calc(${number extends number ? number : never}${'vh'}*${number extends number ? number : never}.${number extends number ? number : never})]`
 
+type ColorStringType =
+	| `#${string}${string}${string}`
+	| `#${string}${string}${string}${string}`
+	| `#${string}${string}${string}${string}${string}${string}`
+
 export type LinkWithIconsType = {
 	href: string
 	site: IconNames
 	text: string
-	alternativeColor?: string
-	color?:
-		| `#${string}${string}${string}`
-		| `#${string}${string}${string}${string}${string}${string}`
+	alternativeColor?: ColorStringType
+	color?: ColorStringType
 	size?: number
 }[]
 
