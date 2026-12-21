@@ -1,5 +1,6 @@
 import type { JSX } from 'react'
 
+import type { IconType } from 'react-icons'
 import { AiFillTikTok } from 'react-icons/ai'
 import { FaTelegramPlane } from 'react-icons/fa'
 import { FaPhoneSquareAlt } from 'react-icons/fa'
@@ -11,31 +12,41 @@ import { FaChevronDown } from 'react-icons/fa'
 import { RiFacebookBoxFill } from 'react-icons/ri'
 import { TbBrandYoutubeFilled } from 'react-icons/tb'
 
-import type { IconNames } from '@/types/types'
+import type { ColorStringType, IconNames } from '@/types/types'
 
-// TODO: URGENT - UPDATE THE ICONS COMPONENT TO BE ABLE TO ACCEPT COLORS/SIZES
+const Icon: { [key in IconNames]: IconType } = {
+	facebook: RiFacebookBoxFill,
+	youtube: TbBrandYoutubeFilled,
+	message: FaTelegramPlane,
+	telephone: FaPhoneSquareAlt,
+	tiktok: AiFillTikTok,
+	arrowUp: FaArrowUp,
+	home: FaHome,
+	chevronLeft: FaChevronLeft,
+	chevronDown: FaChevronDown,
+	chevronRight: FaChevronRight
+}
+
+const GenerateIcons = (
+	variant: IconNames,
+	size?: number,
+	color?: ColorStringType
+): JSX.Element => {
+	const SelectedElement = Icon[variant]
+
+	return <SelectedElement key={variant} color={color} size={size} />
+}
 
 type IconProps = {
 	variants: IconNames[] | IconNames
+	color?: ColorStringType
+	size?: number
 }
 
-const IconVariants: { [key in IconNames]: JSX.Element } = {
-	facebook: <RiFacebookBoxFill key={'icon-ri-youtube-icon'} color="#1150B6" />,
-	youtube: <TbBrandYoutubeFilled key={'icon-tb-facebook-icon'} color="#CF1111" />,
-	message: <FaTelegramPlane key={'icon-fa-message-icon'} color="#FFF" />,
-	telephone: <FaPhoneSquareAlt key={'icon-fa-telephone-icon'} color="#FFF" />,
-	tiktok: <AiFillTikTok key={'icon-ai-tiktok-icon'} color="#000" />,
-	arrowUp: <FaArrowUp key={'icon-fa-arrow-up'} color="#FFF" />,
-	home: <FaHome key={'icon-fa-home'} color="#000" size={25} />,
-	chevronLeft: <FaChevronLeft key={'icon-fa-chevronLeft'} size={25} />,
-	chevronDown: <FaChevronDown key={'icon-fa-chevronDown'} size={15} />,
-	chevronRight: <FaChevronRight key={'icon-fa-chevronRight'} color="#FFF" size={25} />
-}
-
-export const Icons = ({ variants }: IconProps) => {
+export const Icons = ({ variants, color, size }: IconProps) => {
 	if (Array.isArray(variants)) {
-		return variants.map((icon) => IconVariants[icon])
+		return variants.map((icon) => GenerateIcons(icon, size, color))
 	}
 
-	return IconVariants[variants]
+	return GenerateIcons(variants, size, color)
 }

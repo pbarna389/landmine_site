@@ -30,10 +30,15 @@ export type HeightValuesType =
 	| `h-[${number extends number ? number : never}%] lg:h-[${number extends number ? number : never}%]`
 	| `h-[calc(${number extends number ? number : never}${'vh'}*${number extends number ? number : never}.${number extends number ? number : never})] lg:h-[calc(${number extends number ? number : never}${'vh'}*${number extends number ? number : never}.${number extends number ? number : never})]`
 
+export type ColorStringType = `#${string}`
+
 export type LinkWithIconsType = {
 	href: string
 	site: IconNames
 	text: string
+	alternativeColor?: ColorStringType
+	color?: ColorStringType
+	size?: number
 }[]
 
 export type HeroCarouselPositionVariants = 'top' | 'middle' | 'end'

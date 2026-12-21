@@ -47,7 +47,7 @@ export const MobileSubRouteForward = ({
 			className={`h-full flex items-center ${isCurrentActive ? '*:fill-hover' : ''}`}
 			onClick={handleClick}
 		>
-			<Icons variants={'chevronRight'} />
+			<Icons variants={'chevronRight'} color={'#FFF'} />
 		</button>
 	)
 }

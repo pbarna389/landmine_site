@@ -37,7 +37,7 @@ export const NavigatorBtn = () => {
 			type="button"
 			onClick={scrollToTop}
 		>
-			<Icons variants="arrowUp" />
+			<Icons variants="arrowUp" color="#FFF" />
 		</button>
 	)
 }
