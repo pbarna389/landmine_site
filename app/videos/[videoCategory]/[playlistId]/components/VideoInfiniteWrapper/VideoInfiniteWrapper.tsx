@@ -15,12 +15,15 @@ import type { PaginationState } from '@/types'
 
 import { VideoLink } from './VideoLink'
 
-type VideoContainerProps = YoutubePlaylistResponse
+type VideoInfiniteWrapperProps = YoutubePlaylistResponse
 
 // TODO: handle error state
 // TODO: Check the other wrappers and decide if it is worth to merge them into a reusable component
 
-export const VideoInfiniteWrapper = ({ items, nextPageToken }: VideoContainerProps) => {
+export const VideoInfiniteWrapper = ({
+	items,
+	nextPageToken
+}: VideoInfiniteWrapperProps) => {
 	const { playlistId } = useParams<{ playlistId: string }>()
 
 	const pagination: PaginationState = useMemo(
