@@ -1,1 +1,1 @@
-export { VideoContainer } from './VideoContainer'
+export { VideoInfiniteWrapper } from './VideoInfiniteWrapper'
