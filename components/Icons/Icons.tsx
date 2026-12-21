@@ -12,40 +12,34 @@ import { FaChevronDown } from 'react-icons/fa'
 import { RiFacebookBoxFill } from 'react-icons/ri'
 import { TbBrandYoutubeFilled } from 'react-icons/tb'
 
-import type { IconNames } from '@/types/types'
+import type { ColorStringType, IconNames } from '@/types/types'
+
+const Icon: { [key in IconNames]: IconType } = {
+	facebook: RiFacebookBoxFill,
+	youtube: TbBrandYoutubeFilled,
+	message: FaTelegramPlane,
+	telephone: FaPhoneSquareAlt,
+	tiktok: AiFillTikTok,
+	arrowUp: FaArrowUp,
+	home: FaHome,
+	chevronLeft: FaChevronLeft,
+	chevronDown: FaChevronDown,
+	chevronRight: FaChevronRight
+}
 
 const GenerateIcons = (
 	variant: IconNames,
 	size?: number,
-	color?: string
+	color?: ColorStringType
 ): JSX.Element => {
-	const Icon: { [key in IconNames]: IconType } = {
-		facebook: RiFacebookBoxFill,
-		youtube: TbBrandYoutubeFilled,
-		message: FaTelegramPlane,
-		telephone: FaPhoneSquareAlt,
-		tiktok: AiFillTikTok,
-		arrowUp: FaArrowUp,
-		home: FaHome,
-		chevronLeft: FaChevronLeft,
-		chevronDown: FaChevronDown,
-		chevronRight: FaChevronRight
-	}
-
 	const SelectedElement = Icon[variant]
 
-	return (
-		<SelectedElement
-			key={`icon-variant-react-icon-${variant}-color-${color}-${size}`}
-			color={color}
-			size={size}
-		/>
-	)
+	return <SelectedElement key={variant} color={color} size={size} />
 }
 
 type IconProps = {
 	variants: IconNames[] | IconNames
-	color?: string
+	color?: ColorStringType
 	size?: number
 }
 

@@ -1,6 +1,7 @@
 export type {
 	ActionStateType,
 	BulletListType,
+	ColorStringType,
 	DocType,
 	GalleryRelatedProps,
 	HardBreakType,
