@@ -199,7 +199,7 @@ export const VIDEO_CATEGORY_CONTENT: VideoCategoryContentType = {
 								},
 								{
 									type: 'text',
-									text: "'Saját témákból...'"
+									text: 'Saját témákból...'
 								}
 							]
 						}

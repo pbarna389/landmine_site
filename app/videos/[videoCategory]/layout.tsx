@@ -38,9 +38,9 @@ export default async function VideoCategoryLayout({
 				>
 					{text}
 				</h2>
-				<h3 className="font-light videos-category-main-text whitespace-pre-line">
+				<div className="font-light videos-category-main-text whitespace-pre-line">
 					<RecursiveContent level={0} data={subText.content} />
-				</h3>
+				</div>
 			</div>
 			<nav
 				id={NAVIGATION_NAVBAR_ID_REFERENCE}
