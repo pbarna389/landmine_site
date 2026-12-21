@@ -9,17 +9,21 @@ export const NAV_ICONS_BASE: LinkWithIconsType = [
 	{
 		site: 'youtube',
 		text: 'feliratkozom youtube-on!',
-		href: 'https://www.youtube.com/c/landmine-gitaroktatas/featured'
+		href: 'https://www.youtube.com/c/landmine-gitaroktatas/featured',
+		color: '#CF1111'
 	},
 	{
 		site: 'facebook',
 		text: 'követem facebook-on!',
-		href: 'https://www.facebook.com/landminegitar/'
+		href: 'https://www.facebook.com/landminegitar/',
+		color: '#1150B6'
 	},
 	{
 		site: 'tiktok',
 		text: 'meglesem tiktok-on!',
-		href: 'https://www.tiktok.com/@landminegitar'
+		href: 'https://www.tiktok.com/@landminegitar',
+		color: '#000',
+		alternativeColor: '#FFF'
 	},
 	{
 		site: 'message',

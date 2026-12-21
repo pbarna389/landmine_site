@@ -19,7 +19,7 @@ export const MobileBackLink = ({ callback }: { callback: () => void }) => {
 				className="w-full h-full flex items-center gap-3 uppercase *:fill-hover"
 				onClick={callback}
 			>
-				<Icons variants={'chevronLeft'} />
+				<Icons variants={'chevronLeft'} color={'#FFF'} />
 				<span>Vissza</span>
 			</button>
 			<span className="text-white/60">{prevRouteName}</span>

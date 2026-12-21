@@ -6,8 +6,6 @@ import { Icons } from '@/components/Icons'
 
 import { NAV_ICONS_MOBILE } from '../../constants'
 
-// TODO: UPDATE THE ICONS COMPONENT TO BE ABLE TO ACCEPT COLORS/SIZES
-
 export const MobileIcons = () => {
 	return (
 		<IconContext value={{ size: '28' }}>
@@ -19,7 +17,10 @@ export const MobileIcons = () => {
 					key={`nav-mobile-community-links-${link.site}`}
 				>
 					<span className="flex w-full justify-start text-white gap-1.5 items-center">
-						<Icons variants={link.site} />
+						<Icons
+							variants={link.site}
+							color={link.site === 'tiktok' ? link.alternativeColor : link.color}
+						/>
 						{link.site}
 					</span>
 				</Link>

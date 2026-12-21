@@ -34,6 +34,11 @@ export type LinkWithIconsType = {
 	href: string
 	site: IconNames
 	text: string
+	alternativeColor?: string
+	color?:
+		| `#${string}${string}${string}`
+		| `#${string}${string}${string}${string}${string}${string}`
+	size?: number
 }[]
 
 export type HeroCarouselPositionVariants = 'top' | 'middle' | 'end'

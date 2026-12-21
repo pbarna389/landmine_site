@@ -21,7 +21,7 @@ export const GalleryButton = ({ type, setSelectedIdx }: GalleryButtonProps) => {
 			aria-label={`Galéria mozgatása: ${type === 'forward' ? 'előre' : 'hátra'} `}
 			onClick={() => setSelectedIdx(type)}
 		>
-			<Icons variants={selectedBehavior} />
+			<Icons variants={selectedBehavior} size={30} />
 		</button>
 	)
 }

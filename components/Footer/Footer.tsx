@@ -9,7 +9,6 @@ import Logo1 from '@/public/logo3.png'
 
 import { Contact, FooterHeading, FooterNavigation, FooterSection } from './components'
 import { FOOTER_CONTENT } from './constants/constants'
-import type { IconNames } from '@/types'
 
 import { Icons } from '../Icons/Icons'
 import { Separator } from '../Separator'
@@ -29,20 +28,21 @@ export default function Footer() {
 					))}
 				</div>
 				<div className="flex gap-2.5 justify-start items-center">
-					{media.content.links.map((link) => (
-						<Link
-							className="w-8 h-8 transition flex items-center justify-center duration-300 hover:brightness-105 hover:scale-105 active:brightness-105 active:scale-105 focus:brightness-150 focus:scale-105 focus-within:brightness-105 focus-within:scale-105"
-							key={`footer-link-${link.site}`}
-							href={link.href}
-							target="_blank"
-						>
-							<IconContext
-								value={{ color: 'black', size: `${link.site === 'telephone' ? '35' : '40'}` }}
+					<IconContext value={{ size: '35' }}>
+						{media.content.links.map((link) => (
+							<Link
+								className="w-8 h-8 transition flex items-center justify-center duration-300 hover:brightness-105 hover:scale-105 active:brightness-105 active:scale-105 focus:brightness-150 focus:scale-105 focus-within:brightness-105 focus-within:scale-105"
+								key={`footer-link-${link.site}`}
+								href={link.href}
+								target="_blank"
 							>
-								<Icons variants={link.site as IconNames} />
-							</IconContext>
-						</Link>
-					))}
+								<Icons
+									variants={link.site}
+									color={link.site === 'tiktok' ? link.alternativeColor : link.color}
+								/>
+							</Link>
+						))}
+					</IconContext>
 				</div>
 				<Separator type="vertical" />
 			</FooterSection>
